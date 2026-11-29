@@ -52,6 +52,16 @@ Die Adresse der Webseite steht danach in `aktuelle-adresse.txt` und ist in der Z
 - Im `start.bat`-Fenster: `p` + Enter = Bildprompts aus Inkognito-Chats anzeigen/ausblenden.
 - Die Tunnel-Adresse ändert sich bei jedem Neustart des Tunnels.
 
+## Krea 2 Ultra (optional, beste Bildqualität)
+`Krea 2 installieren.bat` doppelklicken (lädt ca. 17 GB), danach Limitless AI neu starten.
+Auf der Webseite erscheint dann der Knopf **💎 Ultra**: neue Bilder werden mit Krea 2 gemalt –
+deutlich besser, dauert auf einer 12-GB-Grafikkarte aber ca. 1 Minute pro Bild. Viel Arbeitsspeicher (RAM) hilft.
+
+## Code-KI (optional)
+`Code-KI installieren.bat` doppelklicken (lädt qwen2.5-coder:14b, ca. 9 GB). Danach springt bei Programmier-Fragen
+automatisch die Code-KI ein (Knopf **👨‍💻 Code** = fest an). Code-Blöcke haben Knöpfe zum Kopieren, Herunterladen,
+In-den-Ordner-Speichern, als Webseite Anschauen und – mit verbundenem PC – Ausführen.
+
 ## Updates
 - **Maxim** (Original): Neue Funktionen einbauen, dann **`Update veroeffentlichen.bat`** doppelklicken und kurz beschreiben, was neu ist.
 - **Alle anderen**: **`Aktualisieren.bat`** doppelklicken. Die neueste Version wird geladen; `.env` (Passwort), Chats und Einstellungen bleiben unangetastet. Läuft die KI gerade, danach neu starten.

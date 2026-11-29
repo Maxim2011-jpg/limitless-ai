@@ -156,6 +156,20 @@
   .seg { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 12px; }
   .seg button { background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 7px;
     padding: 2px 9px; font-size: 12px; font-weight: 600; }
+  #charBtn { background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 7px;
+    font-size: 12px; padding: 3px 9px; }
+  #charBtn:hover { color: var(--text); border-color: var(--accent2); }
+  #designBtn, #designBox button { background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 7px;
+    font-size: 12px; padding: 3px 9px; }
+  #designBox { display: inline-flex; gap: 4px; }
+  #designBox button:hover { color: var(--text); border-color: var(--accent2); }
+  #ultraBtn { background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 7px;
+    font-size: 12px; padding: 3px 9px; }
+  #ultraBtn.on { background: linear-gradient(90deg, #f6c453, #f08ad8); color: #1a1020; border-color: transparent; font-weight: 600; }
+  .msg .gen.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .msg .gen.grid3 .used { grid-column: 1 / -1; }
+  @media (max-width: 700px) { .msg .gen.grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .msg .gen .viewLbl { font-size: 12px; font-weight: 600; color: var(--text); }
   .seg button.on { background: var(--accent2); color: #0b1020; border-color: var(--accent2); }
   #rewriteBox { margin-top: 0; }
   button.stop { background: var(--err); color: #2a0b0b; }
@@ -163,6 +177,27 @@
   .editBtn { background: transparent; color: var(--accent); border: 1px solid var(--line); border-radius: 8px;
     padding: 3px 8px; font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap; }
   .editBtn:hover { border-color: var(--accent); }
+  .upBox { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+  .codeblk { margin: 8px 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #0b0e14; white-space: normal; }
+  .codeblk .cbh { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 5px 8px; background: #161b26;
+    border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+  .codeblk .cbh .nm { flex: 1; min-width: 120px; font-family: ui-monospace, Consolas, monospace; color: var(--text); }
+  .codeblk .cbh button { background: transparent; color: var(--accent); border: 1px solid var(--line); border-radius: 6px;
+    font-size: 11px; padding: 2px 7px; }
+  .codeblk .cbh button:hover { border-color: var(--accent); }
+  .codeblk .cbh .saved { color: #7ee2a8; }
+  .codeblk pre { margin: 0; padding: 10px 12px; overflow: auto; max-height: 480px; font: 12.5px/1.45 ui-monospace, Consolas, monospace;
+    color: #d7e0f0; white-space: pre; tab-size: 4; }
+  .toolline { display: inline-block; margin: 4px 0; padding: 2px 8px; border-radius: 6px; background: var(--bg);
+    border: 1px solid var(--line); font-size: 12px; color: var(--muted); white-space: normal; }
+  #previewModal { position: fixed; inset: 0; background: rgba(0,0,0,.7); z-index: 80; display: flex; flex-direction: column;
+    padding: 20px; gap: 8px; }
+  #previewModal .bar { display: flex; justify-content: space-between; align-items: center; color: #fff; }
+  #previewModal iframe { flex: 1; border: 0; border-radius: 10px; background: #fff; }
+  #codeBtn { background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 7px; font-size: 12px; padding: 3px 9px; }
+  #codeBtn.on { background: #7ee2a8; color: #0b1020; border-color: transparent; font-weight: 600; }
+  .editBtn:disabled { opacity: .35; cursor: default; border-color: var(--line); }
+  .msg .thumb .tacts { display: flex; gap: 6px; flex-wrap: wrap; }
   .msg .gen .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
   .msg .gen .used { color: var(--muted); font-size: 12px; margin-top: 4px; }
   .empty { color: var(--muted); text-align: center; margin-top: 16vh; }
@@ -172,7 +207,7 @@
   #attached:empty { display: none; }
   .att { position: relative; }
   .att img { height: 64px; border-radius: 8px; display: block; }
-  .att button {
+  .att .rm {
     position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; padding: 0;
     border-radius: 50%; background: #333; color: #fff; font-size: 13px; line-height: 22px;
   }
@@ -203,7 +238,9 @@
   #suggestBox .nolast { background: transparent; color: var(--muted); border: 1px solid var(--line); padding: 3px 8px; margin-left: 6px; }
   .manual-only.auto-hide { display: none !important; }
   #bgBtn { padding: 6px 12px; background: var(--accent2); font-size: 13px; }
-  .att .num { position: absolute; left: 4px; bottom: 4px; background: rgba(0,0,0,.7); color: #fff;
+  .att .attActs { display: flex; gap: 4px; margin-top: 4px; }
+  .att .attActs button { font-size: 11px; padding: 2px 6px; border-radius: 6px; }
+  .att .num { position: absolute; left: 4px; top: 4px; background: rgba(0,0,0,.7); color: #fff;
     font-size: 11px; padding: 1px 5px; border-radius: 6px; }
 
   /* Mal-Werkzeug zum Markieren */
@@ -224,6 +261,37 @@
   .row { display: flex; gap: 8px; align-items: flex-end; }
   .row textarea { resize: none; max-height: 200px; }
   #attachBtn { padding: 11px 13px; font-size: 18px; line-height: 1; }
+  #toolWrap { position: relative; }
+  #toolBtn { padding: 11px 13px; font-size: 18px; line-height: 1; }
+  #toolBtn.active { border-color: var(--accent2); }
+  #toolMenu { position: absolute; bottom: calc(100% + 8px); left: 0; z-index: 30; min-width: 280px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 6px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.4); display: flex; flex-direction: column; gap: 2px; }
+  #toolMenu.hidden { display: none; }
+  #toolMenu .tm { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; background: transparent;
+    color: var(--text); border: 0; border-radius: 8px; padding: 9px 10px; font-size: 14px; font-weight: 400; cursor: pointer; }
+  #toolMenu .tm:hover { background: var(--bg); }
+  #toolMenu .tm small { color: var(--muted); font-size: 11px; margin-left: auto; }
+  #toolMenu input { accent-color: var(--accent2); }
+  @media (max-width: 700px) {
+    #attachBtn, #toolBtn { padding: 10px 9px; font-size: 16px; }
+    #toolMenu { min-width: 0; width: min(260px, calc(100vw - 40px)); }
+    #toolMenu .tm small { display: none; }
+  }
+  #accessBar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  #accessBar:empty { display: none; }
+  #accessBar .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text);
+    background: var(--bg); border: 1px solid var(--accent2); border-radius: 20px; padding: 3px 4px 3px 10px; }
+  #accessBar .chip button { background: transparent; color: var(--muted); border: 0; padding: 0 6px; font-size: 13px; }
+  .msg.tool { background: transparent; border: 1px dashed var(--line); color: var(--muted); font-size: 12px; padding: 6px 10px; }
+  .msg.tool summary { cursor: pointer; }
+  .msg.tool pre { white-space: pre-wrap; word-break: break-word; max-height: 260px; overflow: auto; margin: 6px 0 0; font-size: 11px; }
+  .toolchip { display: inline-block; margin-top: 6px; font-size: 12px; color: var(--accent2); border: 1px solid var(--line);
+    border-radius: 8px; padding: 2px 8px; }
+  .confirm { border: 1px solid var(--accent2); border-radius: 12px; padding: 10px 12px; background: var(--panel); }
+  .confirm pre { white-space: pre-wrap; word-break: break-word; background: var(--bg); border-radius: 8px; padding: 8px;
+    max-height: 220px; overflow: auto; font-size: 12px; margin: 8px 0; }
+  .confirm .btns { display: flex; gap: 8px; }
   .hint { color: var(--muted); font-size: 12px; margin-top: 6px; }
   @media (max-width: 560px) {
     .hint { display: none; } #imgBtn .long { display: none; }
@@ -232,12 +300,234 @@
     header .actions { width: 100%; }
     #engineSel { flex: 1; min-width: 0; margin-left: 0; }
   }
+
+  /* =====================================================================
+     NEUES DESIGN – ruhig, schwarz/grau, Glas-Optik, dezente Animationen
+     ===================================================================== */
+  :root {
+    --bg: #0b0b0d; --panel: rgba(18,18,21,.62); --solid: #141417; --line: rgba(255,255,255,.08); --line2: rgba(255,255,255,.14);
+    --text: #ececf0; --muted: #8e8e98; --accent: #e9e9ee; --accent2: #cfd2dc; --user: #1d1d22; --err: #ff8a8a;
+    --glass: blur(16px) saturate(115%);
+    --ease: cubic-bezier(.2,.7,.2,1);
+  }
+  body {
+    background: radial-gradient(ellipse 120% 80% at 50% -10%, #19191d 0%, #0a0a0c 55%, #060607 100%) fixed;
+    font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    letter-spacing: .1px; transition: background-color .6s;
+  }
+  /* die Welle: ein breiter grauer Lichtstreifen zieht langsam ueber den Bildschirm */
+  body::before {
+    content: ""; position: fixed; top: -30%; bottom: -30%; left: -120%; width: 120%; z-index: -1; pointer-events: none;
+    background: linear-gradient(105deg, transparent 0%, rgba(255,255,255,.018) 30%, rgba(255,255,255,.055) 50%,
+                rgba(255,255,255,.018) 70%, transparent 100%);
+    filter: blur(30px);
+    animation: wave 19s cubic-bezier(.45,.05,.55,.95) infinite;
+  }
+  @keyframes wave { 0% { transform: translateX(0) skewX(-8deg); } 100% { transform: translateX(210%) skewX(-8deg); } }
+  body.incog { background: radial-gradient(ellipse 120% 80% at 50% -10%, #1d1626 0%, #0c0a10 55%, #070608 100%) fixed; }
+  body.incog::before { background: linear-gradient(105deg, transparent 0%, rgba(190,160,255,.02) 30%, rgba(190,160,255,.06) 50%,
+                rgba(190,160,255,.02) 70%, transparent 100%); }
+  ::selection { background: rgba(255,255,255,.18); }
+  * { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.14) transparent; }
+
+  /* Knoepfe: weiche Uebergaenge, leichtes Anheben */
+  button { transition: transform .15s var(--ease), background-color .2s, border-color .2s, color .2s, box-shadow .25s, opacity .2s; }
+  button:hover:not(:disabled) { transform: translateY(-1px); }
+  button:active:not(:disabled) { transform: translateY(0) scale(.97); }
+  button { background: var(--accent); color: #0b0b0d; }
+  button.ghost { border-color: var(--line2); }
+  button.ghost:hover:not(:disabled) { color: var(--text); border-color: rgba(255,255,255,.28); background: rgba(255,255,255,.04); }
+  button.img { background: rgba(255,255,255,.06); color: var(--text); border: 1px solid var(--line2); position: relative; overflow: hidden; }
+  button.img:hover:not(:disabled) { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.3); }
+  button.img::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.16), transparent); animation: sheen 7s ease-in-out infinite; }
+  @keyframes sheen { 0%, 70% { left: -60%; } 100% { left: 130%; } }
+  #sendBtn { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+  #sendBtn:hover:not(:disabled) { box-shadow: 0 4px 18px rgba(255,255,255,.12); }
+  button.stop { background: #ff8a8a; color: #1c0909; }
+
+  /* Glas-Flaechen */
+  #sidebar, header, form#ask { background: var(--panel); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass); }
+  #sidebar { border-right-color: var(--line); }
+  header, form#ask { border-color: var(--line); }
+  header .title { font-weight: 650; letter-spacing: .3px; display: inline-flex; align-items: center; gap: 8px; }
+  .card { background: rgba(20,20,24,.7); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass);
+    border-color: var(--line2); border-radius: 18px; padding: 32px 28px; box-shadow: 0 20px 60px rgba(0,0,0,.45); text-align: center; }
+  .card h1 { font-weight: 650; letter-spacing: .3px; }
+  .card input { text-align: left; }
+  input[type=password], textarea, #engineSel { background: rgba(0,0,0,.35); border-color: var(--line2);
+    transition: border-color .2s, box-shadow .2s, background-color .2s; }
+  input:focus, textarea:focus { border-color: rgba(255,255,255,.35); box-shadow: 0 0 0 3px rgba(255,255,255,.06); }
+  #messages { background: transparent; scroll-behavior: auto; }
+  .msg.user { background: var(--user); border: 1px solid var(--line); border-radius: 16px 16px 4px 16px; }
+  .ci { transition: background-color .18s; }
+  .ci:hover { background: rgba(255,255,255,.05); }
+  .ci.active { background: rgba(255,255,255,.09); }
+  .switch, .seg button, #charBtn, #designBtn, #designBox button, #ultraBtn, #codeBtn, .editBtn, .msgacts button { border-color: var(--line2); }
+  .switch:hover, #charBtn:hover, #designBox button:hover, .editBtn:hover:not(:disabled) { border-color: rgba(255,255,255,.3); }
+  .switch .knob { background: rgba(255,255,255,.12); transition: background .25s; }
+  .switch .knob::after { transition: transform .25s var(--ease), background .25s; }
+  .switch input:checked + .knob { background: var(--accent); }
+  .seg button.on { background: var(--accent); color: #0b0b0d; border-color: var(--accent); }
+  .editBtn, .msg .gen a, .codeblk .cbh button { color: #d8dbe4; }
+  #suggestBox, #refPanel { background: rgba(0,0,0,.28); border-color: var(--line); }
+  #suggestBox { border-left-color: rgba(255,255,255,.45); }
+  .prog .bar { background: rgba(255,255,255,.08); }
+  .prog .fill { background: linear-gradient(90deg, #8d8d98, #f2f2f6); position: relative; overflow: hidden; }
+  .prog .fill::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
+    animation: progShine 1.6s linear infinite; }
+  @keyframes progShine { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+  #incogBar { background: rgba(60,40,95,.45); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass); }
+
+  /* Ultra bleibt das einzige Farbige - mit leichtem Schimmer */
+  #ultraBtn.on { background: linear-gradient(90deg, #f6c453, #f08ad8, #f6c453); background-size: 200% 100%;
+    animation: ultraShift 4s linear infinite; box-shadow: 0 0 14px rgba(240,138,216,.35); }
+  @keyframes ultraShift { from { background-position: 0% 0; } to { background-position: 200% 0; } }
+
+  /* Logo (Unendlich-Zeichen), zeichnet sich beim Laden selbst */
+  .logo { width: 26px; height: 14px; overflow: visible; flex-shrink: 0; }
+  .logo path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round;
+    stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 1.6s var(--ease) .15s forwards; }
+  .card .logo { width: 64px; height: 34px; margin: 0 auto 14px; display: block; color: #f2f2f6; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  body.busy header .logo { animation: breathe 1.8s ease-in-out infinite; }
+  @keyframes breathe { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+  /* Erscheinen */
+  #login:not(.hidden) .card { animation: rise .6s var(--ease) both; }
+  .card.shake { animation: shake .42s ease both !important; }
+  @keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+  #chat:not(.hidden) { animation: fadeIn .45s ease both; }
+  .msgwrap.new { animation: rise .38s var(--ease) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .msgacts { transition: opacity .2s, transform .2s var(--ease); transform: translateY(-2px); }
+  .msgwrap:hover .msgacts, .msgwrap:focus-within .msgacts { transform: none; }
+  .msg .gen img.dev { animation: develop .8s var(--ease) both; }
+  @keyframes develop { from { opacity: 0; filter: blur(14px) brightness(1.3); transform: scale(.985); } to { opacity: 1; filter: none; transform: none; } }
+  #toolMenu:not(.hidden), #designBox button { animation: pop .16s var(--ease) both; }
+  @keyframes pop { from { opacity: 0; transform: translateY(4px) scale(.98); } to { opacity: 1; transform: none; } }
+  #toolMenu { background: rgba(20,20,24,.9); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass); border-color: var(--line2); }
+  #sbBackdrop.show { animation: fadeIn .2s ease both; -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+  @media (max-width: 800px) { #sidebar { transition: transform .28s var(--ease); background: rgba(16,16,19,.92); } }
+
+  /* "denkt nach": kleiner Kreis, der sich dreht */
+  .msg.pending { font-style: normal; display: block; }
+  .msg.pending::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 9px; vertical-align: -1px;
+    border: 2px solid rgba(255,255,255,.18); border-top-color: rgba(255,255,255,.75); border-radius: 50%; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Startbildschirm */
+  .welcome { text-align: center; margin: 12vh auto 0; max-width: 620px; animation: rise .5s var(--ease) both; }
+  .welcome .logo { width: 72px; height: 38px; color: #f2f2f6; margin-bottom: 14px; }
+  .welcome h2 { margin: 0 0 6px; font-size: 24px; font-weight: 650; letter-spacing: .2px; }
+  .welcome p { margin: 0 0 22px; color: var(--muted); }
+  .welcome .ex { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; text-align: left; }
+  .welcome .ex button { background: rgba(255,255,255,.035); color: var(--text); border: 1px solid var(--line);
+    border-radius: 14px; padding: 12px 14px; font-weight: 500; white-space: normal; text-align: left; line-height: 1.35;
+    animation: rise .5s var(--ease) both; }
+  .welcome .ex button small { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; font-weight: 400; }
+  .welcome .ex button:hover:not(:disabled) { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.22); }
+  .welcome .ex button:nth-child(2) { animation-delay: .06s; } .welcome .ex button:nth-child(3) { animation-delay: .12s; }
+  .welcome .ex button:nth-child(4) { animation-delay: .18s; }
+  @media (max-width: 560px) { .welcome { margin-top: 6vh; } .welcome .ex { grid-template-columns: 1fr; } }
+
+  /* Knopf "nach unten" */
+  #toBottom { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%) translateY(8px); opacity: 0; pointer-events: none;
+    width: 36px; height: 36px; padding: 0; border-radius: 50%; background: rgba(30,30,35,.85); color: var(--text);
+    border: 1px solid var(--line2); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass);
+    transition: opacity .2s, transform .2s var(--ease); font-size: 16px; z-index: 5; }
+  #toBottom.show { opacity: 1; pointer-events: auto; transform: translateX(-50%); }
+  #msgArea { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+  /* Bild reinziehen */
+  #messages.dragging { outline: 2px dashed rgba(255,255,255,.35); outline-offset: -12px; background: rgba(255,255,255,.025); }
+
+  /* Code-Farben */
+  .codeblk { background: rgba(5,5,7,.75); border-color: var(--line2); }
+  .codeblk .cbh { background: rgba(255,255,255,.04); }
+  .tk-k { color: #c9a7ff; } .tk-s { color: #a5d6a7; } .tk-c { color: #6f7381; font-style: italic; } .tk-n { color: #f2c38b; }
+  .tk-t { color: #8fc8ff; }
+
+  /* Platzhalter beim Bild-Erstellen */
+  .skel { position: relative; overflow: hidden; width: min(100%, 360px); aspect-ratio: 1 / 1; margin: 10px 0 4px;
+    border-radius: 14px; background: rgba(255,255,255,.035); border: 1px solid var(--line); display: grid; place-items: center;
+    animation: fadeIn .4s ease both; }
+  .skel.portrait { width: min(100%, 270px); aspect-ratio: 3 / 4; }
+  .skel.landscape { width: min(100%, 440px); aspect-ratio: 16 / 9; }
+  .skel::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+    background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,.07) 50%, transparent 80%);
+    animation: skelShine 1.8s ease-in-out infinite; }
+  @keyframes skelShine { to { transform: translateX(100%); } }
+  .skel .logo { width: 46px; height: 25px; color: rgba(255,255,255,.16); animation: breathe 2.2s ease-in-out infinite; }
+  .skel .logo path { stroke-dashoffset: 0; animation: none; }
+  .msg.pending .prog { margin-top: 4px; }
+  /* Abzeichen nach dem Hochskalieren */
+  .badge { display: inline-block; margin-right: 8px; padding: 1px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;
+    letter-spacing: .5px; color: #0b0b0d; background: #ececf0; vertical-align: 1px; }
+  .msgwrap.new .badge { animation: badgePop .55s var(--ease) .25s both; }
+  @keyframes badgePop { from { opacity: 0; transform: scale(.4); } 70% { transform: scale(1.12); } to { opacity: 1; transform: none; } }
+
+  /* Klick-Welle */
+  .ripple { position: absolute; border-radius: 50%; pointer-events: none; background: currentColor; opacity: .18;
+    transform: scale(0); animation: ripple .6s ease-out forwards; }
+  @keyframes ripple { to { transform: scale(1); opacity: 0; } }
+  /* drei huepfende Punkte + Schreib-Cursor */
+  .msg.pending::before { display: none; }
+  .dots { display: inline-flex; gap: 4px; margin-right: 10px; vertical-align: 2px; }
+  .dots i { width: 6px; height: 6px; border-radius: 50%; background: #d8d8de; opacity: .35; animation: hop 1.1s ease-in-out infinite; }
+  .dots i:nth-child(2) { animation-delay: .15s; } .dots i:nth-child(3) { animation-delay: .3s; }
+  @keyframes hop { 0%, 60%, 100% { transform: translateY(0); opacity: .35; } 30% { transform: translateY(-5px); opacity: 1; } }
+  .caret { display: inline-block; width: 7px; height: 1.05em; margin-left: 2px; vertical-align: -2px; border-radius: 1px;
+    background: #e9e9ee; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  /* Seitenleiste */
+  .ci.slide { animation: slideIn .35s var(--ease) both; }
+  @keyframes slideIn { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+  .ci.bye { overflow: hidden; height: 0 !important; padding-top: 0; padding-bottom: 0; margin: 0; opacity: 0; transform: translateX(-20px);
+    transition: height .25s var(--ease), padding .25s, margin .25s, opacity .2s, transform .25s; }
+  /* Charakter- und Logo-Bilder werden wie Karten ausgeteilt */
+  .msg .gen.cards img.dev { animation-name: deal; animation-duration: .65s; }
+  @keyframes deal { from { opacity: 0; transform: translateY(26px) rotate(-4deg) scale(.94); filter: blur(6px); }
+                    60% { opacity: 1; filter: none; } to { opacity: 1; transform: none; filter: none; } }
+  /* Hinweis-Kaertchen */
+  #toasts { position: fixed; right: 16px; bottom: 16px; z-index: 120; display: flex; flex-direction: column; gap: 8px;
+    align-items: flex-end; max-width: min(420px, calc(100vw - 32px)); }
+  .toast { position: relative; padding: 11px 38px 11px 14px; border-radius: 12px; font-size: 14px; line-height: 1.45; white-space: pre-wrap;
+    color: var(--text); background: rgba(26,26,30,.92); border: 1px solid var(--line2); box-shadow: 0 10px 30px rgba(0,0,0,.45);
+    -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass); animation: toastIn .3s var(--ease) both; }
+  .toast.warn { border-left: 3px solid #ffb37a; }
+  .toast .tx { position: absolute; top: 6px; right: 6px; background: transparent; color: var(--muted); padding: 2px 7px; font-size: 12px; }
+  .toast.bye { animation: toastOut .26s ease forwards; }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
+  @keyframes toastOut { to { opacity: 0; transform: translateX(30px); } }
+  /* Bild reinziehen */
+  #msgArea.dragging::after { content: "📎  Bild hier loslassen"; position: absolute; inset: 12px; z-index: 6; display: grid; place-items: center;
+    border: 2px dashed rgba(255,255,255,.35); border-radius: 18px; background: rgba(10,10,12,.72); color: var(--text);
+    font-size: 18px; font-weight: 600; animation: fadeIn .2s ease both; pointer-events: none; }
+  #messages.dragging { outline: none; background: transparent; }
+
+  /* Knoepfe in der Eingabezeile nie zusammenquetschen */
+  #imgBtn, #sendBtn, #stopBtn, #attachBtn, #toolBtn { flex-shrink: 0; }
+  @media (max-width: 560px) {
+    header .actions { width: auto; margin-left: auto; }
+    header #newBtn { display: none; }                 /* "Neuer Chat" gibt es am Handy in der Seitenleiste */
+    header .actions button { padding: 6px 11px; font-size: 13px; }
+    body.manual header .actions { width: 100%; }
+  }
+
+  /* Wer weniger Bewegung moechte, bekommt eine ruhige Seite */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .logo path { stroke-dashoffset: 0; }
+  }
 </style>
 </head>
 <body>
 
 <div id="login" class="hidden">
   <form class="card" id="loginForm">
+    <svg class="logo" viewBox="0 0 24 14" aria-hidden="true"><path pathLength="100" d="M12 7C9.2 2.6 2.5 2.4 2.5 7s6.7 4.4 9.5 0 9.5-4.6 9.5 0-6.7 4.4-9.5 0z"/></svg>
     <h1 class="aiName">Limitless AI</h1>
     <p>Bitte Passwort eingeben.</p>
     <input type="password" id="pw" placeholder="Passwort" autocomplete="current-password" autofocus>
@@ -261,7 +551,7 @@
   <div id="sbBackdrop"></div>
   <div id="main">
   <header>
-    <div><button type="button" id="menuBtn" class="ghost" title="Chats">☰</button><span class="title aiName">Limitless AI</span><span class="model" id="modelName"></span></div>
+    <div><button type="button" id="menuBtn" class="ghost" title="Chats">☰</button><span class="title"><svg id="brandLogo" class="logo" viewBox="0 0 24 14" aria-hidden="true"><path pathLength="100" d="M12 7C9.2 2.6 2.5 2.4 2.5 7s6.7 4.4 9.5 0 9.5-4.6 9.5 0-6.7 4.4-9.5 0z"/></svg><span class="aiName">Limitless AI</span></span><span class="model" id="modelName"></span></div>
     <div class="actions">
       <select id="engineSel" class="hidden manual-only" title="Welche Bild-KI 🎨 benutzt"></select>
       <button id="newBtn" class="ghost" type="button">Neuer Chat</button>
@@ -270,10 +560,12 @@
   </header>
   <div id="incogBar">🕶 <b>Inkognito</b> – dieser Chat wird nirgends gespeichert und ist weg, sobald du ihn verlässt oder die Seite neu lädst.
     <button type="button" id="incogEnd">Beenden</button></div>
-  <div id="messages"><div class="wrap" id="list"></div></div>
+  <div id="msgArea"><div id="messages"><div class="wrap" id="list"></div></div>
+    <button type="button" id="toBottom" title="Nach unten">↓</button></div>
   <form id="ask">
     <div class="wrap">
       <div id="attached"></div>
+      <div id="accessBar"></div>
       <div id="refPanel" class="hidden manual-only" title="Gilt nur für 🎨 Bild erstellen: das erste angehängte Bild wird als Ausgangsbild benutzt">
         <div class="line modes">
           <span>🎨 Mit dem Bild:</span>
@@ -299,6 +591,15 @@
       </div>
       <div class="row">
         <button type="button" id="attachBtn" class="ghost" title="Bild anhängen">📎</button>
+        <div id="toolWrap">
+          <button type="button" id="toolBtn" class="ghost" title="Zugriff: Internet, Ordner, Bildschirm, PC">🧰</button>
+          <div id="toolMenu" class="hidden">
+            <label class="tm"><input type="checkbox" id="webToggle"> 🌐 Internet-Suche <small>KI darf googeln</small></label>
+            <button type="button" class="tm" id="dirBtn">📁 Ordner freigeben <small>KI liest/schreibt Dateien</small></button>
+            <button type="button" class="tm" id="screenBtn">🖥️ Bildschirm teilen <small>KI sieht deinen Bildschirm</small></button>
+            <button type="button" class="tm" id="pcBtn">💻 PC verbinden <small>KI führt Befehle aus (Helfer nötig)</small></button>
+          </div>
+        </div>
         <input type="file" id="fileInput" accept="image/*" multiple hidden>
         <textarea id="input" rows="1" placeholder="Nachricht oder Bildbeschreibung …"></textarea>
         <button type="submit" id="sendBtn">Senden</button>
@@ -310,6 +611,10 @@
           <span>🎨 Varianten</span>
           <button type="button" data-n="1" class="on">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button>
         </div>
+        <button type="button" id="codeBtn" title="Code-Modus: die Code-KI schreibt Programme. Läuft auch automatisch, wenn du nach Code fragst.">👨‍💻 Code</button>
+        <button type="button" id="ultraBtn" class="hidden" title="Neue Bilder mit Krea 2 malen: deutlich besser, dauert aber länger (ca. 1 Minute pro Bild)">💎 Ultra</button>
+        <span id="designBox"><button type="button" id="designBtn" title="Logos oder Werbung für eine Firma entwerfen lassen (4 Entwürfe mit Schriftzug)">✨ Logo / Werbung</button></span>
+        <button type="button" id="charBtn" title="Aus deiner Beschreibung (oder dem angehängten Bild) einen Charakter erstellen: vorne, hinten, links, rechts, oben, unten">🧍 Charakter · 6 Ansichten</button>
         <label id="rewriteBox" class="manual-only" title="Aus: dein Text geht 1:1 an die Bild-KI. An: Gemma schreibt daraus einen englischen Prompt (sieht dabei auch dein Referenzbild).">
           <input type="checkbox" id="rewrite"> Gemma schreibt den Bild-Prompt
         </label>
@@ -344,6 +649,15 @@ let attached = [];   // Base64-JPEGs, die mit der naechsten Nachricht mitgehen
 let busy = false;
 let refMaxPixels = 512 * 768;  // wird beim Login vom Server ueberschrieben
 let engines = [];               // verfuegbare Bild-KIs vom Server
+let canUpscale = false;         // Hochskalier-Modell in ComfyUI vorhanden?
+let codeModel = null;           // Name der Code-KI, wenn sie in Ollama geladen ist
+let codeOn = false;             // 👨‍💻 Code-Modus fest an (sonst automatisch bei Code-Fragen)
+try { codeOn = localStorage.getItem("kiCode") === "1"; } catch {}
+let ultra = false;              // 💎 Ultra: neue Bilder mit Krea 2 (besser, aber langsamer)
+try { ultra = localStorage.getItem("kiUltra") === "1"; } catch {}
+let upscaleMaxPixels = 4096 * 4096;
+// Datenadresse eines erstellten Bildes (hochskalierte Bilder koennen JPEG sein)
+function genSrc(m, b64) { return "data:" + (m.mime || "image/png") + ";base64," + b64; }
 
 // ---------------------------------------------------------------- Login
 async function checkLogin() {
@@ -365,12 +679,20 @@ function showChat(d) {
   $("modelName").textContent = d.model ? "· " + d.model : "";
   if (d.refMaxPixels) refMaxPixels = d.refMaxPixels;
   engines = d.engines || [];
+  canUpscale = !!d.canUpscale;
+  codeModel = d.codeModel || null;
+  $("codeBtn").classList.toggle("on", codeOn && !!codeModel);
+  $("codeBtn").title = codeModel ? "Code-Modus (" + codeModel + "): fest an. Ohne: springt automatisch an, wenn du nach Code fragst."
+                                 : "Code-KI ist noch nicht installiert (auf dem PC: ollama pull qwen2.5-coder:14b)";
+  $("ultraBtn").classList.toggle("hidden", !(d.engines || []).some(e => e.id === "krea2"));
+  $("ultraBtn").classList.toggle("on", ultra);
+  if (d.upscaleMaxPixels) upscaleMaxPixels = d.upscaleMaxPixels;
   const sel = $("engineSel");
   const prev = sel.value;
   sel.textContent = "";
   for (const e of engines) {
     const o = document.createElement("option");
-    o.value = e.id; o.textContent = "🎨 " + e.name;
+    o.value = e.id; o.textContent = (e.slow ? "💎 " : "🎨 ") + e.name + (e.slow ? " (langsam)" : "");
     sel.appendChild(o);
   }
   if (prev && engines.some(e => e.id === prev)) sel.value = prev;
@@ -395,7 +717,10 @@ $("loginForm").addEventListener("submit", async (e) => {
     });
     const d = await r.json();
     if (d.ok) { $("pw").value = ""; checkLogin(); }
-    else $("loginErr").textContent = d.error || "Login fehlgeschlagen.";
+    else {
+      $("loginErr").textContent = d.error || "Login fehlgeschlagen.";
+      const c = $("loginForm"); c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake");
+    }
   } catch { $("loginErr").textContent = "Server nicht erreichbar."; }
   $("loginBtn").disabled = false;
 });
@@ -493,9 +818,11 @@ function fmtDate(ts) {
   if (d.toDateString() === y.toDateString()) return "gestern";
   return d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "2-digit" });
 }
+const seenChats = new Set();
 function renderChatList() {
   const box = $("chatList");
   box.textContent = "";
+  let delay = 0;
   if (!chats.length) {
     const e = document.createElement("div"); e.className = "sb-empty";
     e.textContent = ChatDB.broken ? "Dieser Browser erlaubt kein Speichern – Chats gehen beim Neuladen verloren."
@@ -514,6 +841,11 @@ function renderChatList() {
     del.onclick = (e) => { e.stopPropagation(); deleteChat(c.id); };
     it.append(txt, del);
     it.onclick = () => openChat(c.id);
+    it.dataset.id = c.id;
+    if (!seenChats.has(c.id)) {          // neue Eintraege gleiten nacheinander herein
+      seenChats.add(c.id);
+      it.classList.add("slide"); it.style.animationDelay = Math.min(delay, 400) + "ms"; delay += 35;
+    }
     box.appendChild(it);
   }
   $("clearAllBtn").classList.toggle("hidden", !chats.length);
@@ -554,6 +886,11 @@ async function deleteChat(id) {
   if (busy && id === currentId) return;
   const c = chats.find(x => x.id === id);
   if (!confirm("Chat „" + (c ? c.title : "") + "“ wirklich löschen? Das kann nicht rückgängig gemacht werden.")) return;
+  const row = $("chatList").querySelector('.ci[data-id="' + CSS.escape(String(id)) + '"]');
+  if (row && !matchMedia("(prefers-reduced-motion: reduce)").matches) {   // Eintrag klappt weich zusammen
+    row.style.height = row.offsetHeight + "px"; void row.offsetHeight; row.classList.add("bye");
+    await sleep(260);
+  }
   await ChatDB.del(id);
   delete chatStore[id];
   chats = chats.filter(x => x.id !== id);
@@ -574,22 +911,101 @@ $("clearAllBtn").onclick = async () => {
 $("menuBtn").onclick = () => { $("sidebar").classList.add("open"); $("sbBackdrop").classList.add("show"); };
 $("sbBackdrop").onclick = closeSidebar;
 
+// ---------------------------------------------------------------- Hinweis-Kaertchen (statt grauer Popups)
+function toast(msg, kind) {
+  let box = $("toasts");
+  if (!box) { box = document.createElement("div"); box.id = "toasts"; document.body.appendChild(box); }
+  const t = document.createElement("div");
+  t.className = "toast" + (kind ? " " + kind : /geht nicht|ging nicht|nicht geklappt|fehl|Fehler|zu lang|nicht installiert|noch nichts/i.test(msg) ? " warn" : "");
+  t.textContent = msg;
+  const x = document.createElement("button"); x.type = "button"; x.className = "tx"; x.textContent = "✕"; x.title = "Schließen";
+  t.appendChild(x);
+  const close = () => { t.classList.add("bye"); setTimeout(() => t.remove(), 260); };
+  x.onclick = close;
+  box.appendChild(t);
+  setTimeout(close, Math.min(14000, 3500 + msg.length * 45));   // lange Hinweise bleiben laenger
+}
+// Klick-Welle auf Knoepfen
+document.addEventListener("pointerdown", (e) => {
+  const b = e.target.closest("button");
+  if (!b || b.disabled || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const r = b.getBoundingClientRect();
+  if (getComputedStyle(b).position === "static") b.style.position = "relative";
+  b.style.overflow = "hidden";
+  const w = document.createElement("span"); w.className = "ripple";
+  const size = Math.max(r.width, r.height) * 2.2;
+  w.style.width = w.style.height = size + "px";
+  w.style.left = (e.clientX - r.left - size / 2) + "px"; w.style.top = (e.clientY - r.top - size / 2) + "px";
+  b.appendChild(w);
+  setTimeout(() => w.remove(), 600);
+}, { passive: true });
+// "denkt nach"-Punkte
+function dotsEl() {
+  const d = document.createElement("span"); d.className = "dots";
+  d.innerHTML = "<i></i><i></i><i></i>";
+  return d;
+}
+
 // ---------------------------------------------------------------- Anzeige
+// welche Nachrichten/Bilder schon angezeigt wurden -> nur Neues bekommt eine Einblend-Animation
+// (merkt sich, wann etwas zuerst erschien: wird kurz danach neu gezeichnet, laeuft die Animation einfach weiter)
+const seenMsgs = new WeakMap();
+const seenImgs = new Map();
+function animateOnce(el, cls, t0, dur) {
+  const age = performance.now() - t0;
+  if (age < dur) { el.classList.add(cls); el.style.animationDelay = (-age) + "ms"; }
+}
 function render(save = true) {
   if (save && typeof scheduleSave === "function") scheduleSave();
   const list = $("list");
   list.textContent = "";
-  if (!history.length) {
-    const e = document.createElement("div");
-    e.className = "empty";
-    e.textContent = incognito
-      ? "🕶 Inkognito-Chat. Nichts hiervon wird gespeichert – frag, was du willst."
-      : "Hi, ich bin " + document.title + ". Stell eine Frage, schick ein Bild mit 📎 oder lass mit 🎨 ein Bild erstellen.";
-    list.appendChild(e);
-    return;
-  }
-  history.forEach((m, i) => list.appendChild(messageRow(m, i)));
+  if (!history.length) { list.appendChild(welcomeScreen()); return; }
+  history.forEach((m, i) => {
+    const row = messageRow(m, i);
+    const now = performance.now();
+    if (!seenMsgs.has(m)) seenMsgs.set(m, save ? now : -1e9);     // beim Oeffnen eines Chats nichts animieren
+    animateOnce(row, "new", seenMsgs.get(m), 380);
+    row.querySelectorAll(".gen img").forEach(img => {
+      const key = img.src.length + ":" + img.src.slice(-48);
+      if (!seenImgs.has(key)) seenImgs.set(key, save ? now : -1e9);
+      animateOnce(img, "dev", seenImgs.get(key), 800);            // neues Bild "entwickelt" sich
+    });
+    list.appendChild(row);
+  });
+  updateToBottom();
 }
+const EXAMPLES = [
+  ["🎨 Bild erstellen", "Ein Leuchtturm im Sturm bei Nacht, dramatisches Licht, Ölgemälde", "img"],
+  ["✨ Logo entwerfen", "Logo für ein kleines Café namens Bohne", "img"],
+  ["🧍 Charakter", "Ritterin mit roter Rüstung und langem weißem Zopf als Charakter", "img"],
+  ["👨‍💻 Code schreiben", "Schreib mir ein Python-Skript, das Dateien in einem Ordner nach Datum sortiert", "send"],
+];
+function welcomeScreen() {
+  const w = document.createElement("div"); w.className = "welcome";
+  w.innerHTML = $("brandLogo").outerHTML.replace(' id="brandLogo"', "");
+  const h = document.createElement("h2");
+  h.textContent = incognito ? "🕶 Inkognito-Chat" : "Hi, ich bin " + document.title + ".";
+  const p = document.createElement("p");
+  p.textContent = incognito ? "Nichts hiervon wird gespeichert – frag, was du willst."
+    : "Frag mich etwas, schick ein Bild mit 📎 oder probier eins davon:";
+  const ex = document.createElement("div"); ex.className = "ex";
+  for (const [title, text] of EXAMPLES) {
+    const b = document.createElement("button"); b.type = "button";
+    b.textContent = title;
+    const sm = document.createElement("small"); sm.textContent = text; b.appendChild(sm);
+    b.onclick = () => { input.value = text; input.dispatchEvent(new Event("input")); input.focus(); };
+    ex.appendChild(b);
+  }
+  w.append(h, p, ex);
+  return w;
+}
+// Knopf "nach unten", wenn man hochgescrollt hat
+function updateToBottom() {
+  const m = $("messages");
+  $("toBottom").classList.toggle("show", m.scrollHeight - m.scrollTop - m.clientHeight > 280);
+}
+$("messages").addEventListener("scroll", updateToBottom, { passive: true });
+$("toBottom").onclick = () => { const m = $("messages"); m.scrollTo({ top: m.scrollHeight, behavior: "smooth" }); };
 
 // Nachricht mit Aktionsleiste darunter
 function messageRow(m, i) {
@@ -604,12 +1020,18 @@ function messageRow(m, i) {
     b.onclick = (e) => fn(e.currentTarget);
     acts.appendChild(b);
   };
-  if (m.role === "user") {
+  if (m.toolResult) {
+    // Werkzeug-Ergebnis: keine Knoepfe
+  } else if (m.role === "user") {
     add("🔁 Erneut senden", "Diese Nachricht nochmal abschicken", () => resend(i));
     add("📋 Kopieren", "Text kopieren", (b) => copyText(m.req && m.req.kind === "image" ? m.req.text : m.content, b));
     add("✏️ Bearbeiten", "Nachricht ändern und neu abschicken", () => startEdit(i, w));
+  } else if (m.error && m.noRetry) {
+    // Fehler beim Hochskalieren: einfach nochmal auf "Hochskalieren" klicken
   } else if (m.error) {
     add("🔁 Erneut versuchen", "Die Anfrage nochmal schicken", () => resend(i));
+  } else if (m.upscaled) {
+    // hochskaliertes Bild: Aktionen haengen direkt am Bild
   } else if (m.generated) {
     add("🔁 Neu erstellen", "Mit denselben Einstellungen neue Bilder erstellen", () => resend(i));
     if (m.usedPrompt) add("📋 Prompt kopieren", "Den benutzten Prompt kopieren", (b) => copyText(m.usedPrompt, b));
@@ -627,33 +1049,62 @@ function bubble(m) {
   if (m.images && m.images.length) {
     const t = document.createElement("div");
     t.className = "thumbs";
-    for (const b of m.images) {
+    m.images.forEach((b, idx) => {
       const w = document.createElement("div"); w.className = "thumb";
       const i = document.createElement("img");
       i.src = "data:image/jpeg;base64," + b;
-      w.append(i, editButton("data:image/jpeg;base64," + b));
+      const act = document.createElement("div"); act.className = "tacts";
+      act.append(editButton("data:image/jpeg;base64," + b));
+      if (canUpscale) act.append(upscaleButton(userImgSrc(m, idx, true)));
+      w.append(i, act);
       t.appendChild(w);
-    }
+    });
     d.appendChild(t);
+  }
+  if (m.toolResult) {
+    d.className = "msg tool";
+    const det = document.createElement("details");
+    const sum = document.createElement("summary"); sum.textContent = "🔧 " + (m.toolLabel || "Werkzeug-Ergebnis");
+    const pre = document.createElement("pre"); pre.textContent = m.content.replace(/^\[Werkzeug-Ergebnis[^\]]*\]\s*/, "");
+    det.append(sum, pre); d.appendChild(det);
+    return d;
   }
   if (m.generated) {
     const g = document.createElement("div");
     const list = (m.variants && m.variants.length) ? m.variants : [m.generated];
-    g.className = "gen" + (list.length > 1 ? " grid" : "");
+    g.className = "gen" + (m.views && list.length > 4 ? " grid3" : (list.length > 1 ? " grid" : "")) + (m.views ? " cards" : "");
     list.forEach((b64, n) => {
       const cell = document.createElement("div"); cell.className = "cell";
-      const src = "data:image/png;base64," + b64;
+      if (m.views && m.views[n]) {
+        const lb = document.createElement("div"); lb.className = "viewLbl"; lb.textContent = m.views[n];
+        cell.appendChild(lb);
+      }
+      const src = genSrc(m, b64);
       const i = document.createElement("img");
       i.src = src;
       const a = document.createElement("a");
-      a.href = src; a.download = "meine-ki-" + Date.now() + (list.length > 1 ? "-" + (n + 1) : "") + ".png";
+      const ext = (m.mime === "image/jpeg") ? ".jpg" : ".png";
+      a.href = src; a.download = (m.upscaled ? "limitless-ai-hd-" : m.design ? m.design + "-" : m.views ? "charakter-" : "limitless-ai-") + Date.now() +
+        (m.views && m.views[n] ? "-" + m.views[n].toLowerCase() : list.length > 1 ? "-" + (n + 1) : "") + ext;
       a.textContent = "⬇ Herunterladen";
       const act = document.createElement("div"); act.className = "actions";
-      act.append(editButton(src), a);
+      act.append(editButton(src));
+      if (canUpscale) act.append(upscaleButton(src));
+      act.append(a);
       cell.append(i, act);
       g.appendChild(cell);
     });
-    if (m.usedPrompt) {
+    if (m.upscaled) {
+      const u = document.createElement("div");
+      u.className = "used";
+      if (m.upscaled.name) { const bd = document.createElement("span"); bd.className = "badge"; bd.textContent = m.upscaled.name; u.appendChild(bd); }
+      u.appendChild(document.createTextNode("Hochskaliert" + (m.upscaled.name ? " auf " + m.upscaled.name : "") + " · " + m.upscaled.w + " × " + m.upscaled.h + " Pixel"));
+      g.appendChild(u);
+    } else if (m.views) {
+      const u = document.createElement("div");
+      u.className = "used"; u.textContent = m.caption || ("🧍 Charakter: " + m.content);
+      g.appendChild(u);
+    } else if (m.usedPrompt) {
       const u = document.createElement("div");
       u.className = "used"; u.textContent = "Prompt: " + m.usedPrompt;
       g.appendChild(u);
@@ -661,7 +1112,8 @@ function bubble(m) {
     d.appendChild(g);
   } else {
     if (m.error) d.classList.add("error");
-    d.appendChild(document.createTextNode(m.content));  // Text nie als HTML -> sicher
+    if (m.role === "assistant" && !m.error) d.appendChild(renderRich(m.content));   // Code-Bloecke + Werkzeug-Zeilen
+    else d.appendChild(document.createTextNode(m.content));  // Text nie als HTML -> sicher
     if (m.stopped) {
       const st = document.createElement("div"); st.className = "stopped"; st.textContent = "(abgebrochen)";
       d.appendChild(st);
@@ -685,15 +1137,357 @@ function editButton(src) {
       renderAttached();
       input.focus();
       $("ask").scrollIntoView({ block: "end", behavior: "smooth" });
-    } catch (e) { alert(e.message); }
+    } catch (e) { toast(e.message); }
   };
   return btn;
+}
+
+// Knopf unter jedem Bild: hochskalieren (erst klicken, dann HD oder 4K waehlen)
+const UP_TARGETS = [{ px: 2048, name: "HD", label: "HD · 2000 px", tip: "ca. 2000 × 2000 Pixel" }, { px: 4096, name: "4K", label: "4K · 4000 px", tip: "ca. 4000 × 4000 Pixel (dauert etwas länger)" }];
+function upscaleButton(src) {
+  const box = document.createElement("span"); box.className = "upBox";
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "editBtn"; btn.textContent = "🔍 Hochskalieren";
+  btn.title = "Bild vergrößern und schärfer machen";
+  btn.onclick = async () => {
+    if (busy) return;
+    const size = await imageSize(src);
+    const longSide = Math.max(size.w, size.h);
+    box.textContent = "";
+    for (const t of UP_TARGETS) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "editBtn"; b.textContent = t.label;
+      const already = longSide >= t.px * 0.95;
+      b.disabled = already;
+      b.title = already ? "Das Bild ist schon so groß" : t.tip;
+      b.onclick = () => { box.replaceWith(upscaleButton(src)); runUpscale(src, t.px); };
+      box.appendChild(b);
+    }
+    const x = document.createElement("button");
+    x.type = "button"; x.className = "editBtn"; x.textContent = "✕"; x.title = "Abbrechen";
+    x.onclick = () => box.replaceWith(upscaleButton(src));
+    box.appendChild(x);
+  };
+  box.appendChild(btn);
+  return box;
+}
+
+async function runUpscale(src, target) {
+  const tname = target >= 3000 ? "4K" : "HD";
+  if (busy) return;
+  setBusy(true);
+  const ctrl = new AbortController(); currentAbort = ctrl;
+  currentJob = newJobId();
+  const out = addPending("Bild wird auf dem PC auf " + tname + " hochskaliert …");
+  let prog = startProgress(out, "upscale" + tname);
+  try {
+    const b64 = src.split(",")[1];
+    const r = await fetch("/api/upscale", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ image: b64, target, job: currentJob, incognito }), signal: ctrl.signal,
+    });
+    if (r.status === 401) { showLogin(); return; }
+    const d = await r.json().catch(() => ({}));
+    if (r.status === 409) throw new DOMException("Abgebrochen", "AbortError");
+    if (!r.ok) throw new Error(d.detail || ("Fehler " + r.status));
+    prog.finish(); prog = null;
+    await sleep(250);
+    history.push({ role: "assistant", content: "Hochskaliert", generated: d.image, variants: [d.image],
+                   mime: d.mime, upscaled: { name: tname, w: d.width, h: d.height } });
+  } catch (err) {
+    if (!(ctrl.signal.aborted || err.name === "AbortError")) {
+      history.push({ role: "assistant", content: "[" + err.message + "]", error: true, noRetry: true });
+    }
+  } finally {
+    if (prog) prog.stop();
+    currentAbort = null; currentJob = null;
+    out.remove();
+    render();
+    setBusy(false); scrollDown(); input.focus();
+  }
+}
+// Hochskalieren direkt am angehaengten Bild, ohne es erst abzuschicken
+function attUpscale(idx) {
+  const box = document.createElement("div"); box.className = "attActs";
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "editBtn"; btn.textContent = "🔍 Hochskalieren";
+  btn.title = "Dieses Bild sofort auf HD oder 4K vergrößern";
+  btn.onclick = async () => {
+    if (busy) return;
+    const small = attached[idx];
+    const src = hdStore.has(small) ? "data:image/jpeg;base64," + hdStore.get(small) : "data:image/jpeg;base64," + small;
+    const longSide = Math.max(...Object.values(await imageSize(src)));
+    box.textContent = "";
+    for (const t of UP_TARGETS) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "editBtn"; b.textContent = t.name;
+      b.disabled = longSide >= t.px * 0.95;
+      b.title = b.disabled ? "Das Bild ist schon so groß" : t.tip;
+      b.onclick = async () => {
+        const umsg = attachHd({ role: "user", content: "🔍 Hochskalieren auf " + t.name, images: [small],
+                                req: { kind: "upscale", text: t.name.toLowerCase() } });
+        attached.splice(attached.indexOf(small), 1); renderAttached();
+        history.push(umsg); render();
+        await runUpscale(userImgSrc(umsg, 0, true), t.px);
+      };
+      box.appendChild(b);
+    }
+    const x = document.createElement("button");
+    x.type = "button"; x.className = "editBtn"; x.textContent = "✕";
+    x.onclick = () => box.replaceWith(attUpscale(idx));
+    box.appendChild(x);
+  };
+  box.appendChild(btn);
+  return box;
+}
+// ---------------------------------------------------------------- Bild-Auftrag schicken
+// Der PC malt im Hintergrund, die Webseite fragt alle ~0,7 s nach. So reisst auch bei langsamen
+// Bild-KIs (Krea 2) nichts ab - der Tunnel trennt sonst Anfragen nach ca. 100 Sekunden.
+// Rueckgabe: Antwort des Servers ({images, prompt}) oder null, wenn man neu einloggen muss.
+async function postImage(body, signal) {
+  const r = await fetch("/api/image", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(Object.assign({}, body, { background: true })), signal,
+  });
+  if (r.status === 401) return null;
+  let d = await r.json().catch(() => ({}));
+  if (r.status === 409) throw new DOMException("Abgebrochen", "AbortError");
+  if (!r.ok) throw new Error(d.detail || ("Fehler " + r.status));
+  if (!d.background) return d;           // aelterer Server: Bild kam direkt
+  const job = d.job;
+  for (;;) {
+    await sleep(700);
+    if (signal && signal.aborted) throw new DOMException("Abgebrochen", "AbortError");
+    let st;
+    try {
+      const q = await fetch("/api/image/status?job=" + encodeURIComponent(job), { signal });
+      if (q.status === 401) return null;
+      st = await q.json();
+    } catch (e) {
+      if (e.name === "AbortError") throw e;
+      continue;                            // kurzer Netz-Wackler: einfach weiter fragen
+    }
+    if (st.status === "running") continue;
+    if (st.status === "done") return st;
+    if (st.status === "error") {
+      if (st.code === 409) throw new DOMException("Abgebrochen", "AbortError");
+      throw new Error(st.detail || "Fehler beim Bild");
+    }
+    throw new Error("Der Auftrag ging auf dem PC verloren (Server neu gestartet?).");
+  }
+}
+
+// ---------------------------------------------------------------- Logo & Werbung
+const LOGO_WORDS = /\blogos?\b|firmenlogo|markenzeichen|wortmarke/i;
+const AD_WORDS = /(werbung|werbeplakat|werbe(anzeige|banner|bild)|plakat|poster|flyer|reklame|\bbanner\b|anzeige f(ü|ue)r|\badvert|\bad for\b)/i;
+function designKind(text) { return LOGO_WORDS.test(text) ? "logo" : AD_WORDS.test(text) ? "ad" : null; }
+function startDesign(raw, kind) {
+  if (!raw) { input.placeholder = kind === "ad" ? "Wofür soll geworben werden? (z. B. Teddybär-Laden 'Brummi')" : "Für welche Firma? (z. B. Firma für Teddybären)"; input.focus(); return; }
+  const umsg = { role: "user", content: (kind === "ad" ? "📣 " : "✨ ") + raw, req: { kind: "design", dkind: kind, text: raw } };
+  clearInput();
+  history.push(umsg); render();
+  runDesign(history.length - 1);
+}
+async function runDesign(idx) {
+  const u = history[idx];
+  const kind = u.req.dkind === "ad" ? "ad" : "logo";
+  const engine = (ultra && has("krea2")) ? "krea2" : has("zimage") ? "zimage" : (has("klein") ? "klein" : "checkpoint");
+  setBusy(true);
+  const ctrl = new AbortController(); currentAbort = ctrl; currentJob = null;
+  let result = null, out = addPending(kind === "ad" ? "Werbung wird geplant (Name, Slogan, Farben) …" : "Logo wird geplant (Name, Symbol, Farben) …");
+  let prog = null, done = false, brief = null;
+  try {
+    const r = await fetch("/api/design", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: u.req.text, kind, incognito }), signal: ctrl.signal });
+    if (r.status === 401) { showLogin(); return; }
+    brief = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(brief.detail || ("Fehler " + r.status));
+    const label = (kind === "ad" ? "📣 Werbung für „" : "✨ Logo für „") + brief.name + "“" + (brief.slogan ? " · " + brief.slogan : "");
+    for (let k = 0; k < brief.items.length; k++) {
+      const it = brief.items[k];
+      if (out) out.remove();
+      out = addPending((kind === "ad" ? "Werbung" : "Logo") + "-Entwurf " + (k + 1) + " von " + brief.items.length + ": " + it.label + " …");
+      prog = startProgress(out, engine, it.aspect);
+      currentJob = newJobId();
+      const d = await postImage({ prompt: it.prompt, engine, mode: "whole", aspect: it.aspect, count: 1, rewrite: false,
+        job: currentJob, incognito, free_after: k === brief.items.length - 1 }, ctrl.signal);
+      if (!d) { showLogin(); return; }
+      const img = (d.images && d.images[0]) || d.image;
+      prog.finish(); prog = null;
+      if (!result) {
+        result = { role: "assistant", content: u.req.text, generated: img, variants: [img], views: [it.label],
+                   caption: label, design: kind === "ad" ? "werbung" : "logo", usedPrompt: it.prompt };
+        history.push(result);
+      } else { result.variants.push(img); result.views.push(it.label); }
+      out.remove(); out = null;
+      render(); setBusy(true); scrollDown();
+    }
+    done = true;
+  } catch (err) {
+    if (!(ctrl.signal.aborted || err.name === "AbortError")) {
+      history.push({ role: "assistant", content: "[" + err.message + "]", error: true });
+    }
+  } finally {
+    if (!done) fetch("/api/free", { method: "POST" }).catch(() => {});
+    if (prog) prog.stop();
+    currentAbort = null; currentJob = null;
+    if (out) out.remove();
+    render();
+    setBusy(false); scrollDown(); input.focus();
+  }
+}
+// Knopf: erst klicken, dann "Logo" oder "Werbung" waehlen
+function resetDesignBtn() {
+  const box = $("designBox"); box.textContent = "";
+  const b = document.createElement("button"); b.type = "button"; b.id = "designBtn";
+  b.title = "Logos oder Werbung für eine Firma entwerfen lassen (4 Entwürfe mit Schriftzug)";
+  b.textContent = "✨ Logo / Werbung"; b.onclick = openDesignMenu;
+  box.appendChild(b);
+}
+function openDesignMenu() {
+  if (busy) return;
+  const box = $("designBox"); box.textContent = "";
+  for (const [k, lbl, tip] of [["logo", "✨ Logo", "4 Logo-Entwürfe: Minimal, Maskottchen, Emblem, Schriftzug"],
+                               ["ad", "📣 Werbung", "4 Werbe-Entwürfe: Plakat, Social Media, Banner, Flyer"]]) {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = lbl; b.title = tip;
+    b.onclick = () => { resetDesignBtn(); startDesign(input.value.trim(), k); };
+    box.appendChild(b);
+  }
+  const x = document.createElement("button"); x.type = "button"; x.textContent = "✕"; x.onclick = resetDesignBtn;
+  box.appendChild(x);
+}
+$("designBtn").onclick = openDesignMenu;
+
+// ---------------------------------------------------------------- Charakter: ein Bild pro Ansicht
+const CHAR_WORDS = /(als\s+(character|charakter|figur)\b|(character|charakter)[\s-]*(sheet|blatt|bogen|design|ansichten|erstell)|turnaround|aus (jeder|allen) (perspektive|seite|richtung)|von allen seiten|alle (ansichten|perspektiven|seiten))/i;
+const CHAR_KEEP = " Keep exactly the same character: same face, hairstyle, body proportions, clothing and colors. " +
+  "Full body visible from head to feet, neutral standing pose, plain white background, even studio lighting.";
+const CHAR_VIEWS = [
+  { name: "Vorne", prompt: "Front view: the character faces the viewer directly." },
+  { name: "Hinten", prompt: "Back view: show the character from directly behind, we see the back of the head, the back and the heels." },
+  { name: "Links", prompt: "Left side view: full side profile of the character, facing to the left side of the image." },
+  { name: "Rechts", prompt: "Right side view: full side profile of the character, facing to the right side of the image." },
+  { name: "Oben", prompt: "Top view: camera directly above the character looking straight down (bird's-eye view), we see the top of the head and the shoulders." },
+  { name: "Unten", prompt: "Bottom view: camera on the floor looking straight up at the character (extreme worm's-eye view)." },
+];
+// entfernt "als Charakter erstellen" usw. aus der Beschreibung
+function charDescription(text) {
+  return text.replace(CHAR_WORDS, " ").replace(/\b(bitte|erstellen|erstelle|mach|mache)\b/gi, " ").replace(/\s+/g, " ").replace(/^[\s,.:-]+|[\s,.:-]+$/g, "");
+}
+async function startCharacter(raw) {
+  // "zeig ihn von allen Seiten" ohne Anhang -> das letzte Bild im Chat als Vorlage
+  if (!attached.length && /(^|[\s,.!?])(ihn|ihm|es|sie|him|her|it|them|das bild|dieses bild|diese person|diesen)(?=[\s,.!?]|$)/i.test(raw) && pickLastImage(raw)) {
+    try { attached = [await srcToJpegB64(pickLastImage(raw).src)]; } catch {}
+  }
+  const desc = charDescription(raw);
+  if (!desc && !attached.length) { input.placeholder = "Beschreibe zuerst den Charakter (z. B. Mann, Schnurrbart, lange braune Haare) …"; input.focus(); return; }
+  const umsg = { role: "user", content: "🧍 " + (raw || "Charakter aus dem Bild"), req: { kind: "character", text: raw } };
+  if (attached.length) { umsg.images = [attached[0]]; attachHd(umsg); }
+  attached = []; renderAttached(); clearInput();
+  history.push(umsg); render();
+  runCharacter(history.length - 1);
+}
+async function runCharacter(idx) {
+  const u = history[idx];
+  const desc = charDescription(u.req.text || "") || "the character from the image";
+  const withKlein = has("klein");
+  const textEngine = (ultra && has("krea2")) ? "krea2" : has("zimage") ? "zimage" : (has("klein") ? "klein" : "checkpoint");
+  setBusy(true);
+  const ctrl = new AbortController(); currentAbort = ctrl;
+  let result = null, out = null, prog = null, frontRef = null, done = false;
+  try {
+    for (let k = 0; k < CHAR_VIEWS.length; k++) {
+      const v = CHAR_VIEWS[k];
+      let body;
+      if (k === 0 && u.images && withKlein) {
+        // eigenes Bild als Vorlage: daraus die Vorderansicht machen
+        body = { mode: "edit", engine: "klein",
+                 reference: await resizeForReference((u.hd && u.hd[0]) || u.images[0], "klein"),
+                 prompt: "Turn this into a character design reference of the same person/character. " + v.prompt + CHAR_KEEP +
+                         (u.req.text && charDescription(u.req.text) ? " Details: " + desc : "") };
+      } else if (k === 0 || !withKlein) {
+        body = { mode: "whole", engine: textEngine,
+                 prompt: desc + ". Character design reference sheet. " + v.prompt + CHAR_KEEP };
+      } else {
+        body = { mode: "edit", engine: "klein", reference: frontRef,
+                 prompt: "Show this exact character from a different angle. " + v.prompt + CHAR_KEEP };
+      }
+      if (out) out.remove();
+      out = addPending("Charakter wird erstellt … Ansicht " + (k + 1) + " von 6: " + v.name);
+      prog = startProgress(out, body.engine);
+      currentJob = newJobId();
+      Object.assign(body, { count: 1, rewrite: false, job: currentJob, incognito, free_after: k === CHAR_VIEWS.length - 1 });
+      const d = await postImage(body, ctrl.signal);
+      if (!d) { showLogin(); return; }
+      const img = (d.images && d.images[0]) || d.image;
+      prog.finish(); prog = null;
+      if (k === 0) frontRef = await resizeForReference(await srcToJpegB64("data:image/png;base64," + img), "klein");
+      if (!result) {
+        result = { role: "assistant", content: desc, generated: img, variants: [img], views: [v.name], usedPrompt: desc };
+        history.push(result);
+      } else {
+        result.variants.push(img); result.views.push(v.name);
+      }
+      out.remove(); out = null;
+      render(); setBusy(true); scrollDown();
+    }
+    done = true;
+  } catch (err) {
+    if (!(ctrl.signal.aborted || err.name === "AbortError")) {
+      history.push({ role: "assistant", content: "[" + err.message + "]", error: true });
+    }
+  } finally {
+    if (!done) fetch("/api/free", { method: "POST" }).catch(() => {});
+    if (prog) prog.stop();
+    currentAbort = null; currentJob = null;
+    if (out) out.remove();
+    render();
+    setBusy(false); scrollDown(); input.focus();
+  }
+}
+$("charBtn").onclick = () => { if (!busy) startCharacter(input.value.trim()); };
+$("codeBtn").onclick = () => {
+  if (!codeModel) { toast("Die Code-KI ist auf dem PC noch nicht installiert.\n\nAuf dem PC, auf dem Limitless AI läuft, in der Eingabeaufforderung:\n    ollama pull qwen2.5-coder:14b\n\nDanach die Seite neu laden."); return; }
+  codeOn = !codeOn;
+  $("codeBtn").classList.toggle("on", codeOn);
+  try { localStorage.setItem("kiCode", codeOn ? "1" : "0"); } catch {}
+};
+$("ultraBtn").onclick = () => {
+  ultra = !ultra;
+  $("ultraBtn").classList.toggle("on", ultra);
+  try { localStorage.setItem("kiUltra", ultra ? "1" : "0"); } catch {}
+  if (ultra && has("krea2") && [...$("engineSel").options].some(o => o.value === "krea2")) $("engineSel").value = "krea2";
+  else if (!ultra && $("engineSel").value === "krea2") $("engineSel").value = engines[0] ? engines[0].id : "";
+  updateSuggestion();
+};
+
+// haengt an eine Nutzer-Nachricht die grossen Fassungen ihrer Bilder (falls vorhanden)
+function attachHd(msg) {
+  if (!msg.images) return msg;
+  const hd = msg.images.map(b => hdStore.get(b) || null);
+  if (hd.some(Boolean)) msg.hd = hd;
+  return msg;
+}
+// beste verfuegbare Fassung des Bildes Nr. idx einer Nutzer-Nachricht
+function userImgSrc(m, idx, preferHd) {
+  const b = (preferHd && m.hd && m.hd[idx]) || m.images[idx];
+  return "data:image/jpeg;base64," + b;
+}
+const UPSCALE_WORDS = /(hochskal|upscal|aufl(ö|oe)sung (erh(ö|oe)h|verbesser)|\b(in|auf)\s+(hd|2k|4k)\b|\b(hd|4k) mach|sch(ä|ae)rfer mach|\benhance\b|(bild|foto)\s+(gr(ö|oe)(ß|ss)er|vergr(ö|oe)(ß|ss)er)|vergr(ö|oe)(ß|ss)er\w*\s+(das|dieses|mein)?\s*(bild|foto)|^\s*(mach|mache)\s+(es|das|das bild|das foto|dieses bild|mein bild)\s+(gr(ö|oe)(ß|ss)er|hd|sch(ä|ae)rfer)\s*[.!]*\s*$)/i;
+function upscaleFactor(text) { return /(\b4\s*k\b|4096|4000|uhd|4\s*[x×]|[x×]\s*4|vierfach)/i.test(text) ? 4096 : 2048; }
+function imageSize(src) {
+  return new Promise((resolve) => {
+    const i = new Image();
+    i.onload = () => resolve({ w: i.naturalWidth, h: i.naturalHeight });
+    i.onerror = () => resolve({ w: 0, h: 0 });
+    i.src = src;
+  });
 }
 
 function addPending(text) {
   const d = document.createElement("div");
   d.className = "msg assistant pending";
-  d.textContent = text;
+  d.append(dotsEl(), document.createTextNode(text));
   $("list").appendChild(d);
   scrollDown();
   return d;
@@ -703,14 +1497,19 @@ function addPending(text) {
 // Das Tempo richtet sich danach, wie lange Bilder mit dieser Bild-KI bisher gedauert haben.
 function expectedSeconds(key) {
   try { const v = parseFloat(localStorage.getItem("kiDur_" + key)); if (v > 0) return v; } catch {}
-  return { zimage: 12, klein: 8, checkpoint: 6 }[key] || 12;
+  return { zimage: 12, klein: 8, checkpoint: 6, krea2: 60, upscaleHD: 8, upscale4K: 15 }[key] || 12;
 }
 function rememberSeconds(key, sec) {
   if (!(sec > 0.5 && sec < 600)) return;
   const old = expectedSeconds(key);
   try { localStorage.setItem("kiDur_" + key, String(Math.round((old * 0.6 + sec * 0.4) * 10) / 10)); } catch {}
 }
-function startProgress(el, key) {
+function startProgress(el, key, aspect) {
+  // schimmernder Platzhalter, wo gleich das Bild erscheint
+  const sk = document.createElement("div");
+  sk.className = "skel" + (aspect === "portrait" ? " portrait" : aspect === "landscape" ? " landscape" : "");
+  sk.innerHTML = $("brandLogo").outerHTML.replace(' id="brandLogo"', "");
+  el.appendChild(sk);
   const box = document.createElement("div"); box.className = "prog";
   box.innerHTML = '<div class="bar"><div class="fill"></div></div><div class="pct"><span class="p">0 %</span><span class="t"></span></div>';
   el.appendChild(box);
@@ -740,15 +1539,16 @@ function startProgress(el, key) {
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
 function showError(el, text) { el.className = "msg assistant error"; el.textContent = "[" + text + "]"; }
-function scrollDown() { const m = $("messages"); m.scrollTop = m.scrollHeight; }
+function scrollDown() { const m = $("messages"); m.scrollTop = m.scrollHeight; updateToBottom(); }
 
 // ---------------------------------------------------------------- Bilder anhaengen
-function fileToB64(file) {
+// Grosse Fassung angehaengter Bilder (fuers Hochskalieren): kleines JPEG -> grosses JPEG
+const hdStore = new Map();
+function fileToB64(file, max = 1280, quality = 0.88) {
   // verkleinert auf max. 1280 px und macht ein JPEG draus -> schneller Upload
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => {
-      const max = 1280;
       const s = Math.min(1, max / Math.max(img.width, img.height));
       const w = Math.round(img.width * s), h = Math.round(img.height * s);
       const c = document.createElement("canvas");
@@ -757,7 +1557,7 @@ function fileToB64(file) {
       ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
       ctx.drawImage(img, 0, 0, w, h);
       URL.revokeObjectURL(img.src);
-      resolve(c.toDataURL("image/jpeg", 0.88).split(",")[1]);
+      resolve(c.toDataURL("image/jpeg", quality).split(",")[1]);
     };
     img.onerror = () => reject(new Error("Bild konnte nicht gelesen werden"));
     img.src = URL.createObjectURL(file);
@@ -787,7 +1587,15 @@ async function addFiles(files) {
   for (const f of files) {
     if (!f.type.startsWith("image/")) continue;
     if (attached.length >= 4) break;
-    try { attached.push(await fileToB64(f)); } catch (e) { alert(e.message); }
+    try {
+      const small = await fileToB64(f);
+      // zusaetzlich bis 2048 px in hoher Qualitaet aufheben -> Hochskalieren mit vollen Details
+      if (canUpscale) {
+        const big = await fileToB64(f, 2048, 0.95);
+        if (big.length > small.length * 1.15) hdStore.set(small, big);
+      }
+      attached.push(small);
+    } catch (e) { toast(e.message); }
   }
   renderAttached();
 }
@@ -842,9 +1650,10 @@ function renderAttached() {
   attached.forEach((b, idx) => {
     const wrap = document.createElement("div"); wrap.className = "att";
     const i = document.createElement("img"); i.src = "data:image/jpeg;base64," + b;
-    const x = document.createElement("button"); x.type = "button"; x.textContent = "×";
+    const x = document.createElement("button"); x.type = "button"; x.className = "rm"; x.textContent = "×";
     x.onclick = () => { attached.splice(idx, 1); renderAttached(); };
     wrap.append(i, x);
+    if (canUpscale) wrap.appendChild(attUpscale(idx));
     if (attached.length > 1) {
       const n = document.createElement("span"); n.className = "num"; n.textContent = "Bild " + (idx + 1);
       wrap.appendChild(n);
@@ -860,8 +1669,12 @@ document.addEventListener("paste", (e) => {
   const files = [...(e.clipboardData?.files || [])].filter(f => f.type.startsWith("image/"));
   if (files.length && !$("chat").classList.contains("hidden")) { e.preventDefault(); addFiles(files); }
 });
-$("messages").addEventListener("dragover", (e) => e.preventDefault());
-$("messages").addEventListener("drop", (e) => { e.preventDefault(); addFiles([...e.dataTransfer.files]); });
+let dragDepth = 0;
+const dropOn = (on) => $("msgArea").classList.toggle("dragging", on);
+$("msgArea").addEventListener("dragenter", (e) => { if ([...e.dataTransfer.types].includes("Files")) { dragDepth++; dropOn(true); } });
+$("msgArea").addEventListener("dragover", (e) => e.preventDefault());
+$("msgArea").addEventListener("dragleave", () => { if (--dragDepth <= 0) { dragDepth = 0; dropOn(false); } });
+$("msgArea").addEventListener("drop", (e) => { e.preventDefault(); dragDepth = 0; dropOn(false); addFiles([...e.dataTransfer.files]); });
 
 // ---------------------------------------------------------------- Eingabe
 const input = $("input");
@@ -880,6 +1693,7 @@ let currentAbort = null;   // AbortController der laufenden Anfrage
 let currentJob = null;     // Auftrags-Nummer eines laufenden Bildes (fuer echten Abbruch in ComfyUI)
 function setBusy(b) {
   busy = b;
+  document.body.classList.toggle("busy", b);
   $("attachBtn").disabled = b;
   $("sendBtn").classList.toggle("hidden", b);
   $("imgBtn").classList.toggle("hidden", b);
@@ -906,7 +1720,7 @@ function clearInput() {
 // Verlauf fuer die KI: Fehler-Meldungen weglassen, erstellte Bilder nur als kurzer Text
 function chatMessages(list) {
   return list.filter(m => !m.error).map(m => {
-    const o = { role: m.role, content: m.generated ? "[Bild erstellt: " + (m.usedPrompt || m.content) + "]" : m.content };
+    const o = { role: m.role, content: m.generated ? "[Bild erstellt: " + (m.usedPrompt || m.content) + "]" : m.content + (m.screen ? "\n[Bildschirm]" : "") };
     if (m.images) o.images = m.images;
     return o;
   });
@@ -918,9 +1732,11 @@ function contextFor(idx) {
 $("ask").addEventListener("submit", async (e) => {
   e.preventDefault();
   const text = input.value.trim();
-  if ((!text && !attached.length) || busy) return;
-  const userMsg = { role: "user", content: text || "Was ist auf diesem Bild?", req: { kind: "chat" } };
-  if (attached.length) userMsg.images = attached;
+  if ((!text && !attached.length && !screenStream) || busy) return;
+  const userMsg = { role: "user", content: text || (screenStream ? "Was siehst du auf meinem Bildschirm?" : "Was ist auf diesem Bild?"), req: { kind: "chat" } };
+  if (attached.length) { userMsg.images = attached; attachHd(userMsg); }
+  const shot = await grabScreen();
+  if (shot) { userMsg.images = (userMsg.images || []).concat([shot]); userMsg.screen = true; }
   attached = []; renderAttached(); clearInput();
   history.push(userMsg);
   render();
@@ -928,47 +1744,451 @@ $("ask").addEventListener("submit", async (e) => {
 });
 
 // schickt den Verlauf (der mit einer Nutzer-Nachricht endet) an die Text-KI
-async function runChat() {
+async function runChat(forceCode = false) {
   setBusy(true);
-  const last = history[history.length - 1];
-  const out = addPending(last && last.images ? "Bild wird auf dem PC angeschaut …" : "Wird auf dem PC bearbeitet …");
   const ctrl = new AbortController(); currentAbort = ctrl; currentJob = null;
-  let answer = "";
+  let steps = 0;
+  // Code-Modus: fest eingeschaltet, oder die letzte eigene Nachricht klingt nach Programmieren
+  let lastText = "";
+  for (let j = history.length - 1; j >= 0; j--) if (history[j].role === "user" && !history[j].toolResult) { lastText = history[j].content || ""; break; }
+  const code = !!codeModel && (forceCode || codeOn || CODE_WORDS.test(lastText));
   try {
-    const r = await fetch("/api/chat", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: chatMessages(history) }), signal: ctrl.signal,
-    });
-    if (r.status === 401) { out.remove(); showLogin(); return; }
-    if (!r.ok) {
-      const d = await r.json().catch(() => ({}));
-      throw new Error(d.detail || ("Fehler " + r.status));
+    for (;;) {
+      const last = history[history.length - 1];
+      const out = addPending(last && last.toolResult ? (code ? "👨‍💻 Code-KI arbeitet weiter …" : "Wird weiter bearbeitet …") :
+        last && last.images ? "Bild wird auf dem PC angeschaut …" : code ? "👨‍💻 Code-KI schreibt …" : "Wird auf dem PC bearbeitet …");
+      let answer = "";
+      try {
+        const r = await fetch("/api/chat", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: chatMessages(history), tools: activeTools(), code }), signal: ctrl.signal,
+        });
+        if (r.status === 401) { out.remove(); showLogin(); return; }
+        if (!r.ok) {
+          const d = await r.json().catch(() => ({}));
+          throw new Error(d.detail || ("Fehler " + r.status));
+        }
+        const reader = r.body.getReader();
+        const dec = new TextDecoder();
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          answer += dec.decode(value, { stream: true });
+          out.className = "msg assistant";
+          const tc = parseTool(answer);
+          out.textContent = tc ? answer.slice(0, tc.index).trim() + "  🔧 " + toolLabel(tc) : answer;
+          if (!tc) { const c = document.createElement("span"); c.className = "caret"; out.appendChild(c); }   // blinkender Schreib-Cursor
+          scrollDown();
+          if (tc && tc.complete) { reader.cancel().catch(() => {}); break; }   // Werkzeug steht fest -> nicht weiter lesen
+        }
+        // Fehler, die der Server mitten in der Antwort meldet (z. B. von Ollama)
+        if (answer.trimStart().startsWith("[Fehler")) throw new Error(answer.trim().replace(/^\[|\]$/g, ""));
+      } finally { out.remove(); }
+      const tool = parseTool(answer);
+      if (tool && tool.complete) answer = answer.slice(0, tool.end);   // alles nach dem Werkzeug abschneiden
+      history.push({ role: "assistant", content: answer || "(keine Antwort)" });
+      render(); setBusy(true); scrollDown();
+      if (!tool || !toolAllowed(tool)) break;
+      if (++steps > 8) { history.push({ role: "assistant", content: "[Ich habe nach 8 Werkzeug-Schritten aufgehört. Schreib „weiter“, wenn ich weitermachen soll.]", error: true }); break; }
+      const res = await runTool(tool, ctrl.signal);
+      if (ctrl.signal.aborted) break;
+      history.push(Object.assign({ role: "user", toolResult: true, toolLabel: toolLabel(tool) + " – Ergebnis",
+        content: "[Werkzeug-Ergebnis von " + tool.name + "]\n" + res.text }, res.images ? { images: res.images } : {}));
+      render(); setBusy(true); scrollDown();
     }
-    const reader = r.body.getReader();
-    const dec = new TextDecoder();
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      answer += dec.decode(value, { stream: true });
-      out.className = "msg assistant";
-      out.textContent = answer;
-      scrollDown();
-    }
-    // Fehler, die der Server mitten in der Antwort meldet (z. B. von Ollama)
-    if (answer.trimStart().startsWith("[Fehler")) throw new Error(answer.trim().replace(/^\[|\]$/g, ""));
-    history.push({ role: "assistant", content: answer || "(keine Antwort)" });
   } catch (err) {
-    if (ctrl.signal.aborted) {
-      if (answer.trim()) history.push({ role: "assistant", content: answer, stopped: true });
-    } else {
-      history.push({ role: "assistant", content: "[" + err.message + "]", error: true });
-    }
+    if (!ctrl.signal.aborted) history.push({ role: "assistant", content: "[" + err.message + "]", error: true });
   } finally {
     currentAbort = null;
-    out.remove(); render();
+    render();
     setBusy(false); scrollDown(); input.focus();
   }
 }
+
+// ---------------------------------------------------------------- Code: Erkennen, Anzeigen, Speichern, Ausfuehren
+const CODE_WORDS = /(programmier|\bcod(e|en|ing)\b|quellcode|skript|script|python|javascript|typescript|\bjs\b|\bhtml\b|\bcss\b|\bjava\b|c\+\+|c#|\bphp\b|\bsql\b|powershell|\bbash\b|\.py\b|\.bat\b|funktion schreiben|\bbug\b|debug|fehlermeldung|kompilier|compile|\bapi\b|regex|algorithmus|webseite (bauen|erstellen|programmieren)|website (bauen|erstellen)|app (bauen|programmieren|erstellen)|discord ?bot|minecraft ?(mod|plugin))/i;
+const LANG_EXT = { python: "py", py: "py", javascript: "js", js: "js", typescript: "ts", ts: "ts", html: "html", css: "css",
+  json: "json", powershell: "ps1", ps1: "ps1", ps: "ps1", bat: "bat", batch: "bat", cmd: "bat", bash: "sh", sh: "sh",
+  java: "java", c: "c", cpp: "cpp", "c++": "cpp", csharp: "cs", cs: "cs", "c#": "cs", php: "php", sql: "sql", xml: "xml",
+  yaml: "yml", yml: "yml", markdown: "md", md: "md", lua: "lua", go: "go", rust: "rs", kotlin: "kt", txt: "txt" };
+function extToLang(name) {
+  const e = (name.split(".").pop() || "").toLowerCase();
+  const m = { py: "python", js: "javascript", ts: "typescript", html: "html", htm: "html", css: "css", ps1: "powershell",
+              bat: "bat", cmd: "bat", sh: "bash", json: "json", java: "java", md: "markdown" };
+  return m[e] || e;
+}
+// zerlegt eine Antwort in Text, Code-Bloecke und Werkzeug-Zeilen (alles als Text eingefuegt -> sicher)
+function renderRich(text) {
+  const frag = document.createDocumentFragment();
+  const re = /```([^\n`]*)\n([\s\S]*?)(?:```|$)|\[\[\s*WRITE\s*:\s*([^\]\n]+?)\s*\]\]\r?\n?([\s\S]*?)(?:\[\[\s*\/\s*WRITE\s*\]\]|$)|\[\[\s*(SEARCH|OPEN|LIST|READ|RUN)\s*:\s*([^\]\n]*?)\s*\]\]/gi;
+  let last = 0, m;
+  const addText = (t) => { if (t) frag.appendChild(document.createTextNode(t)); };
+  while ((m = re.exec(text))) {
+    if (!m[0].length) { re.lastIndex++; continue; }
+    addText(text.slice(last, m.index));
+    if (m[2] !== undefined) {
+      const head = m[1].trim();
+      let lang = head, file = "";
+      const hm = head.match(/^([\w+#.-]*)\s*[:\s]\s*(\S.*)$/);
+      if (hm) { lang = hm[1]; file = hm[2].trim(); }
+      if (!lang && file) lang = extToLang(file);
+      frag.appendChild(codeBlock(m[2].replace(/\n$/, ""), lang.toLowerCase(), file, false));
+    } else if (m[3] !== undefined) {
+      frag.appendChild(codeBlock(m[4].replace(/^\r?\n/, "").replace(/\r?\n$/, ""), extToLang(m[3]), m[3].trim(), true));
+    } else {
+      const s = document.createElement("span"); s.className = "toolline";
+      s.textContent = "🔧 " + toolLabel({ name: m[5].toUpperCase(), arg: m[6] });
+      frag.append(s, document.createTextNode("\n"));
+    }
+    last = m.index + m[0].length;
+  }
+  addText(text.slice(last));
+  return frag;
+}
+function codeBlock(code, lang, file, viaWrite) {
+  const box = document.createElement("div"); box.className = "codeblk";
+  const h = document.createElement("div"); h.className = "cbh";
+  const nm = document.createElement("span"); nm.className = "nm";
+  nm.textContent = file || ("Code" + (lang ? " · " + lang : ""));
+  h.appendChild(nm);
+  if (viaWrite) { const sv = document.createElement("span"); sv.className = "saved"; sv.textContent = "💾 für deinen Ordner"; h.appendChild(sv); }
+  const btn = (label, title, fn) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.title = title;
+    b.onclick = () => fn(b); h.appendChild(b);
+  };
+  const ext = (LANG_EXT[lang] || (file.includes(".") ? file.split(".").pop() : "txt")).toLowerCase();
+  const fname = file ? file.split(/[\\/]/).pop() : "code." + ext;
+  btn("📋", "Code kopieren", (b) => copyText(code, b));
+  btn("⬇", "Als Datei " + fname + " herunterladen", () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([code], { type: "text/plain;charset=utf-8" }));
+    a.download = fname; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  });
+  if (dirHandle && !viaWrite) btn("💾", "In deinen freigegebenen Ordner speichern", (b) => saveToDir(file || fname, code, b));
+  if (ext === "html" || ext === "htm") btn("👁 Vorschau", "Webseite hier anschauen", () => showPreview(code, fname));
+  if (pcLink && RUNNERS[ext]) btn("▶ Ausführen", "Auf deinem PC ausführen (du musst bestätigen)", () => runCode(code, fname, ext));
+  const pre = document.createElement("pre"); pre.appendChild(highlight(code, lang || ext));
+  box.append(h, pre);
+  return box;
+}
+// einfache Code-Faerbung: Kommentare, Texte, Zahlen, Schluesselwoerter (alles als Text -> sicher)
+const KW = {
+  py: "False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield print self",
+  js: "await break case catch class const continue default delete do else export extends false finally for function if import in instanceof let new null of return static super switch this throw true try typeof undefined var void while yield async console document window",
+  java: "abstract boolean break byte case catch char class const continue default do double else enum extends final finally float for if implements import instanceof int interface long new null package private protected public return short static super switch this throw throws true false try void volatile while var String",
+  ps: "begin break catch continue data do dynamicparam else elseif end exit filter finally for foreach from function if in param process return switch throw trap try until using while true false null",
+  css: "", html: "", sh: "if then else elif fi for while do done case esac function in echo exit return local export",
+};
+function langFamily(l) {
+  l = (l || "").toLowerCase();
+  if (["python", "py"].includes(l)) return "py";
+  if (["javascript", "js", "typescript", "ts", "json", "node"].includes(l)) return "js";
+  if (["java", "c", "cpp", "c++", "cs", "csharp", "c#", "go", "rust", "rs", "kotlin", "kt", "php"].includes(l)) return "java";
+  if (["powershell", "ps1", "ps"].includes(l)) return "ps";
+  if (["bash", "sh", "bat", "cmd", "batch"].includes(l)) return "sh";
+  if (["html", "htm", "xml"].includes(l)) return "html";
+  if (l === "css") return "css";
+  return null;
+}
+function highlight(code, lang) {
+  const fam = langFamily(lang);
+  const frag = document.createDocumentFragment();
+  if (!fam || code.length > 60000) { frag.appendChild(document.createTextNode(code)); return frag; }
+  const cmt = fam === "py" || fam === "sh" ? "#[^\\n]*" : fam === "ps" ? "<#[\\s\\S]*?#>|#[^\\n]*"
+            : fam === "html" ? "<!--[\\s\\S]*?-->" : fam === "css" ? "\\/\\*[\\s\\S]*?\\*\\/" : "\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/";
+  const str = fam === "py" ? '"""[\\s\\S]*?"""|\'\'\'[\\s\\S]*?\'\'\'|"(?:\\\\.|[^"\\\\\\n])*"|\'(?:\\\\.|[^\'\\\\\\n])*\''
+            : '`(?:\\\\.|[^`\\\\])*`|"(?:\\\\.|[^"\\\\\\n])*"|\'(?:\\\\.|[^\'\\\\\\n])*\'';
+  const tag = fam === "html" ? "|(<\\/?[a-zA-Z][\\w-]*)" : "";
+  const re = new RegExp("(" + cmt + ")|(" + str + ")|(\\b\\d+(?:\\.\\d+)?\\b)|([A-Za-z_$][\\w$-]*)" + tag, "g");
+  const kws = new Set((KW[fam] || "").split(" ").filter(Boolean));
+  let last = 0, m;
+  const put = (t, cls) => {
+    if (!t) return;
+    if (!cls) { frag.appendChild(document.createTextNode(t)); return; }
+    const sp = document.createElement("span"); sp.className = cls; sp.textContent = t; frag.appendChild(sp);
+  };
+  while ((m = re.exec(code))) {
+    put(code.slice(last, m.index));
+    if (m[1]) put(m[1], "tk-c");
+    else if (m[2]) put(m[2], "tk-s");
+    else if (m[3]) put(m[3], "tk-n");
+    else if (m[4]) put(m[4], kws.has(m[4]) ? "tk-k" : null);
+    else if (m[5]) put(m[5], "tk-t");
+    last = m.index + m[0].length;
+  }
+  put(code.slice(last));
+  return frag;
+}
+async function saveToDir(path, code, b) {
+  if (!dirHandle) return;
+  try {
+    const { dir, name } = await resolvePath(path, { createDirs: true });
+    let exists = false;
+    try { await dir.getFileHandle(name); exists = true; } catch {}
+    if (exists && !confirm("„" + path + "“ gibt es schon im Ordner. Überschreiben?")) return;
+    const fh = await dir.getFileHandle(name, { create: true });
+    const w = await fh.createWritable(); await w.write(code); await w.close();
+    b.textContent = "✓ gespeichert";
+  } catch (e) { toast("Speichern ging nicht: " + e.message); }
+}
+function showPreview(code, name) {
+  const m = document.createElement("div"); m.id = "previewModal";
+  const bar = document.createElement("div"); bar.className = "bar";
+  const t = document.createElement("b"); t.textContent = "👁 Vorschau: " + name;
+  const x = document.createElement("button"); x.type = "button"; x.textContent = "✕ Schließen"; x.onclick = () => m.remove();
+  bar.append(t, x);
+  const f = document.createElement("iframe");
+  f.setAttribute("sandbox", "allow-scripts allow-forms allow-modals");   // abgeschottet: kein Zugriff auf diese Seite oder deine Daten
+  f.srcdoc = code;
+  m.append(bar, f); document.body.appendChild(m);
+}
+// wie eine Datei mit dieser Endung auf dem PC gestartet wird
+const RUNNERS = { py: "python", ps1: "powershell -NoProfile -ExecutionPolicy Bypass -File", bat: "cmd /c", js: "node" };
+function b64utf8(str) {
+  const bytes = new TextEncoder().encode(str); let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+async function runCode(code, fname, ext) {
+  if (busy || !pcLink) return;
+  if (code.length > 6000) { toast("Der Code ist zu lang zum direkten Ausführen. Gib einen Ordner frei, dann speichert die Code-KI ihn dort und startet ihn."); return; }
+  const safe = fname.replace(/[^\w.-]/g, "_");
+  const cmd = "$d = Join-Path $env:TEMP 'limitless-code'; New-Item -ItemType Directory -Force $d | Out-Null; " +
+    "$f = Join-Path $d '" + safe + "'; [IO.File]::WriteAllText($f, [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('" + b64utf8(code) + "'))); " +
+    "Set-Location $d; " + RUNNERS[ext] + " $f";
+  setBusy(true);
+  const ctrl = new AbortController(); currentAbort = ctrl;
+  let res = null;
+  try {
+    res = await runToolConfirmed({ name: "RUN", arg: cmd, show: "▶ " + fname + " ausführen:\n\n" + code }, ctrl.signal);
+  } catch (e) { /* abgebrochen */ }
+  currentAbort = null;
+  setBusy(false);
+  if (!res) return;
+  history.push({ role: "user", toolResult: true, toolLabel: "▶ " + fname + " ausgeführt – Ergebnis", content: "[Werkzeug-Ergebnis von RUN]\n" + res.text });
+  render(); scrollDown();
+  // Fehler? -> die Code-KI schaut sich die Meldung an und verbessert den Code
+  if (/^Exit-Code (?!0\b)/.test(res.text) || /Traceback \(most recent|Fehler vom Helfer|antwortet nicht/.test(res.text)) {
+    history.push({ role: "user", content: "Beim Ausführen von " + fname + " kam ein Fehler (siehe Ergebnis oben). Bitte finde die Ursache und verbessere den Code." });
+    render(); await runChat(true);
+  }
+}
+
+// ---------------------------------------------------------------- Werkzeuge: Internet, Ordner, Bildschirm, PC
+let webOn = true;
+try { webOn = localStorage.getItem("kiWeb") !== "0"; } catch {}
+let dirHandle = null;      // freigegebener Ordner (File System Access API, nur Chrome/Edge)
+let screenStream = null;   // geteilter Bildschirm
+let pcLink = null;         // { code, computer } - Limitless-Helfer auf dem PC des Besuchers
+const HELPER = "http://localhost:8765";
+
+function activeTools() {
+  const t = [];
+  if (webOn) t.push("web");
+  if (dirHandle) t.push("files");
+  if (pcLink) t.push("pc");
+  if (screenStream) t.push("screen");
+  return t;
+}
+const TOOL_RE = /\[\[\s*(SEARCH|OPEN|LIST|READ|WRITE|RUN)\s*:\s*([^\]\n]*?)\s*\]\]/i;
+function parseTool(text) {
+  const m = TOOL_RE.exec(text || "");
+  if (!m) return null;
+  const name = m[1].toUpperCase(), arg = m[2].trim();
+  const t = { name, arg, index: m.index, end: m.index + m[0].length, complete: true };
+  if (name === "WRITE") {
+    const rest = text.slice(t.end);
+    const close = rest.search(/\[\[\s*\/\s*WRITE\s*\]\]/i);
+    if (close < 0) { t.complete = false; return t; }
+    t.content = rest.slice(0, close).replace(/^\r?\n/, "").replace(/\r?\n$/, "");
+    t.end = t.end + close + rest.slice(close).match(/\[\[\s*\/\s*WRITE\s*\]\]/i)[0].length;
+  }
+  return t;
+}
+function toolLabel(t) {
+  return { SEARCH: "Sucht im Internet: " + t.arg, OPEN: "Liest Webseite: " + t.arg, LIST: "Schaut in den Ordner: " + (t.arg || "."),
+           READ: "Liest Datei: " + t.arg, WRITE: "Schreibt Datei: " + t.arg, RUN: "Befehl auf deinem PC: " + t.arg }[t.name] || t.name;
+}
+function toolAllowed(t) {
+  return (["SEARCH", "OPEN"].includes(t.name) && webOn) || (["LIST", "READ", "WRITE"].includes(t.name) && dirHandle) ||
+         (t.name === "RUN" && pcLink);
+}
+// Bestaetigungs-Karte im Chat (nicht gespeichert). true = erlaubt
+function confirmAction(title, detail, signal) {
+  return new Promise((resolve) => {
+    const box = document.createElement("div"); box.className = "msg assistant confirm";
+    const h = document.createElement("b"); h.textContent = title;
+    const pre = document.createElement("pre"); pre.textContent = detail;
+    const btns = document.createElement("div"); btns.className = "btns";
+    const ok = document.createElement("button"); ok.type = "button"; ok.textContent = "✅ Erlauben";
+    const no = document.createElement("button"); no.type = "button"; no.className = "ghost"; no.textContent = "✖ Ablehnen";
+    btns.append(ok, no); box.append(h, pre, btns);
+    $("list").appendChild(box); scrollDown();
+    const done = (v) => { box.remove(); resolve(v); };
+    ok.onclick = () => done(true); no.onclick = () => done(false);
+    if (signal) signal.addEventListener("abort", () => done(false), { once: true });
+  });
+}
+// Pfad im freigegebenen Ordner aufloesen ("bilder/urlaub/x.jpg"), ohne ".." nach oben
+async function resolvePath(path, { createDirs = false } = {}) {
+  const parts = path.replace(/\\/g, "/").split("/").filter(p => p && p !== ".");
+  if (parts.some(p => p === "..")) throw new Error("'..' ist nicht erlaubt – nur innerhalb des freigegebenen Ordners.");
+  let dir = dirHandle;
+  for (let i = 0; i < parts.length - 1; i++) dir = await dir.getDirectoryHandle(parts[i], { create: createDirs });
+  return { dir, name: parts[parts.length - 1] || "" };
+}
+async function runToolConfirmed(t, signal) {
+  const r = await runTool(t, signal);
+  return r.text === "Der Nutzer hat den Befehl abgelehnt." ? null : r;
+}
+async function runTool(t, signal) {
+  try {
+    if (t.name === "SEARCH" || t.name === "OPEN") {
+      const r = await fetch("/api/web", { method: "POST", headers: { "Content-Type": "application/json" }, signal,
+        body: JSON.stringify(t.name === "SEARCH" ? { query: t.arg, incognito } : { url: t.arg, incognito }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) return { text: "Fehler: " + (d.detail || r.status) };
+      if (t.name === "SEARCH") {
+        if (!d.results || !d.results.length) return { text: "Keine Treffer." };
+        return { text: d.results.map((x, i) => (i + 1) + ". " + x.title + "\n   " + x.url + (x.snippet ? "\n   " + x.snippet : "")).join("\n") };
+      }
+      return { text: "Titel: " + (d.title || "-") + "\nAdresse: " + d.url + "\n\n" + d.text };
+    }
+    if (t.name === "LIST") {
+      const parts = t.arg.replace(/\\/g, "/").split("/").filter(p => p && p !== ".");
+      if (parts.includes("..")) return { text: "Fehler: '..' ist nicht erlaubt." };
+      let dir = dirHandle;
+      for (const p of parts) dir = await dir.getDirectoryHandle(p);
+      const rows = [];
+      for await (const [name, h] of dir.entries()) {
+        if (rows.length >= 300) { rows.push("… (weitere Einträge gekürzt)"); break; }
+        if (h.kind === "directory") rows.push("📁 " + name + "/");
+        else { const f = await h.getFile(); rows.push("📄 " + name + "  (" + Math.max(1, Math.round(f.size / 1024)) + " KB)"); }
+      }
+      rows.sort();
+      return { text: (rows.length ? rows.join("\n") : "(leer)") };
+    }
+    if (t.name === "READ") {
+      const { dir, name } = await resolvePath(t.arg);
+      const f = await (await dir.getFileHandle(name)).getFile();
+      if (/^image\//.test(f.type)) {   // Bilder: der KI zeigen statt als Text
+        return { text: "Bild '" + name + "' (" + Math.round(f.size / 1024) + " KB) ist angehängt.", images: [await fileToB64(f)] };
+      }
+      const head = await f.slice(0, 200000).text();
+      if (/\u0000/.test(head.slice(0, 4000))) return { text: "'" + name + "' ist keine Textdatei (" + Math.round(f.size / 1024) + " KB) – kann nicht gelesen werden." };
+      return { text: head.length > 20000 ? head.slice(0, 20000) + "\n… (gekürzt, Datei ist " + Math.round(f.size / 1024) + " KB groß)" : head };
+    }
+    if (t.name === "WRITE") {
+      if (!t.complete) return { text: "Fehler: [[/WRITE]] fehlt am Ende." };
+      const ok = await confirmAction("✍️ Die KI möchte die Datei „" + t.arg + "“ in deinem Ordner schreiben:", t.content.slice(0, 4000) + (t.content.length > 4000 ? "\n…" : ""), signal);
+      if (!ok) return { text: "Der Nutzer hat das Schreiben abgelehnt." };
+      const { dir, name } = await resolvePath(t.arg, { createDirs: true });
+      if (!name) return { text: "Fehler: Dateiname fehlt." };
+      const fh = await dir.getFileHandle(name, { create: true });
+      const w = await fh.createWritable(); await w.write(t.content); await w.close();
+      return { text: "Datei '" + t.arg + "' gespeichert (" + t.content.length + " Zeichen)." };
+    }
+    if (t.name === "RUN") {
+      const ok = await confirmAction(t.show ? "💻 Auf deinem PC (" + pcLink.computer + ") ausführen?" : "💻 Die KI möchte diesen Befehl auf deinem PC (" + pcLink.computer + ") ausführen:", t.show || t.arg, signal);
+      if (!ok) return { text: "Der Nutzer hat den Befehl abgelehnt." };
+      const r = await fetch(HELPER + "/run", { method: "POST", signal,
+        headers: { "Content-Type": "application/json", "X-Limitless-Code": pcLink.code }, body: JSON.stringify({ cmd: t.arg }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) return { text: "Fehler vom Helfer: " + (d.error || r.status) };
+      const res = { text: "Exit-Code " + d.exitCode + "\n" + d.output };
+      if (screenStream) { await sleep(1500); const s = await grabScreen(); if (s) { res.images = [s]; res.text += "\n[Bildschirm]"; } }
+      return res;
+    }
+  } catch (e) {
+    if (e.name === "AbortError") throw e;
+    if (t.name === "RUN") return { text: "Der Limitless-Helfer antwortet nicht (Fenster geschlossen?): " + e.message };
+    return { text: "Fehler: " + e.message };
+  }
+  return { text: "Unbekanntes Werkzeug." };
+}
+
+// ---- Bildschirm
+async function grabScreen() {
+  if (!screenStream) return null;
+  const track = screenStream.getVideoTracks()[0];
+  if (!track || track.readyState !== "live") { stopScreen(); return null; }
+  const v = document.createElement("video");
+  v.muted = true; v.srcObject = screenStream;
+  await v.play().catch(() => {});
+  if (!v.videoWidth) await new Promise(r => { v.onloadedmetadata = r; setTimeout(r, 1500); });
+  const s = Math.min(1, 1280 / Math.max(v.videoWidth || 1, v.videoHeight || 1));
+  const c = document.createElement("canvas");
+  c.width = Math.round((v.videoWidth || 1280) * s); c.height = Math.round((v.videoHeight || 720) * s);
+  c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+  v.srcObject = null;
+  return c.toDataURL("image/jpeg", 0.85).split(",")[1];
+}
+function stopScreen() {
+  if (screenStream) screenStream.getTracks().forEach(t => t.stop());
+  screenStream = null; renderAccess();
+}
+async function startScreen() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) { toast("Bildschirm teilen geht in diesem Browser nicht (am Handy meist nicht möglich)."); return; }
+  try {
+    screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
+    screenStream.getVideoTracks()[0].addEventListener("ended", stopScreen);
+  } catch { screenStream = null; }
+  renderAccess();
+}
+// ---- Ordner
+async function pickDir() {
+  if (!window.showDirectoryPicker) { toast("Ordner freigeben geht nur in Chrome oder Edge am Computer."); return; }
+  try { dirHandle = await window.showDirectoryPicker({ mode: "readwrite" }); } catch { /* abgebrochen */ }
+  renderAccess();
+}
+// ---- PC (Helfer)
+async function connectPc() {
+  // laeuft der Helfer schon? (ohne Code antwortet er mit "Falscher Code" - dann ist er da)
+  let running = false;
+  try { await fetch(HELPER + "/ping", { cache: "no-store" }); running = true; } catch {}
+  if (!running) {
+    if (confirm("💻 PC verbinden\n\nDafür brauchst du den kleinen „Limitless-Helfer“ auf deinem Windows-PC.\n" +
+                "Er läuft nur, solange sein Fenster offen ist, und jeden Befehl der KI musst du hier erst erlauben.\n\n" +
+                "Jetzt herunterladen? Danach die Datei starten (bei der Windows-Warnung: „Weitere Informationen“ → „Trotzdem ausführen“) " +
+                "und nochmal auf „PC verbinden“ klicken.")) location.href = "/api/helper";
+    return;
+  }
+  const code = prompt("Gib den 6-stelligen Code aus dem Fenster des Limitless-Helfers ein:");
+  if (!code) return;
+  try {
+    const r = await fetch(HELPER + "/ping", { headers: { "X-Limitless-Code": code.trim() } });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.ok) throw new Error(d.error || "Fehler " + r.status);
+    pcLink = { code: code.trim(), computer: d.computer || "PC" };
+  } catch (e) {
+    toast("Verbindung hat nicht geklappt: " + e.message + "\n\nStimmt der Code? Falls der Browser fragt, ob die Seite auf Geräte im lokalen Netzwerk zugreifen darf: Erlauben.");
+  }
+  renderAccess();
+}
+// Anzeige der aktiven Zugriffe ueber dem Eingabefeld
+function renderAccess() {
+  const bar = $("accessBar"); bar.textContent = "";
+  const chip = (txt, off) => {
+    const c = document.createElement("span"); c.className = "chip"; c.append(txt);
+    const x = document.createElement("button"); x.type = "button"; x.textContent = "✕"; x.title = "Zugriff beenden"; x.onclick = off;
+    c.appendChild(x); bar.appendChild(c);
+  };
+  if (dirHandle) chip("📁 Ordner: " + dirHandle.name, () => { dirHandle = null; renderAccess(); });
+  if (screenStream) chip("🖥️ Bildschirm wird geteilt", stopScreen);
+  if (pcLink) chip("💻 PC verbunden: " + pcLink.computer, () => { pcLink = null; renderAccess(); });
+  $("dirBtn").firstChild.textContent = dirHandle ? "📁 Anderen Ordner wählen " : "📁 Ordner freigeben ";
+  $("screenBtn").firstChild.textContent = screenStream ? "🖥️ Bildschirm-Teilen beenden " : "🖥️ Bildschirm teilen ";
+  $("pcBtn").firstChild.textContent = pcLink ? "💻 PC trennen " : "💻 PC verbinden ";
+  $("toolBtn").classList.toggle("active", !!(dirHandle || screenStream || pcLink));
+  $("webToggle").checked = webOn;
+}
+$("toolBtn").onclick = (e) => { e.stopPropagation(); $("toolMenu").classList.toggle("hidden"); };
+document.addEventListener("click", (e) => { if (!$("toolWrap").contains(e.target)) $("toolMenu").classList.add("hidden"); });
+$("webToggle").onchange = () => { webOn = $("webToggle").checked; try { localStorage.setItem("kiWeb", webOn ? "1" : "0"); } catch {} };
+$("dirBtn").onclick = () => { $("toolMenu").classList.add("hidden"); pickDir(); };
+$("screenBtn").onclick = () => { $("toolMenu").classList.add("hidden"); screenStream ? stopScreen() : startScreen(); };
+$("pcBtn").onclick = () => { $("toolMenu").classList.add("hidden"); if (pcLink) { pcLink = null; renderAccess(); } else connectPc(); };
+renderAccess();
 
 // ---------------------------------------------------------------- Wiederholen, Kopieren, Bearbeiten
 function userIndexFor(i) {
@@ -981,7 +2201,19 @@ function resend(i) {
   if (u < 0) return;
   history = history.slice(0, u + 1);   // alles nach dieser Nachricht wird ersetzt
   render();
-  if (history[u].req && history[u].req.kind === "image") runImage(u); else runChat();
+  const h = history[u];
+  if (h.req && h.req.kind === "character") { runCharacter(u); return; }
+  if (h.req && h.req.kind === "design") { runDesign(u); return; }
+  if (h.req && h.req.kind === "upscale") {
+    let src = h.images ? userImgSrc(h, 0, true) : null;
+    for (let j = u - 1; !src && j >= 0; j--) {   // "das letzte Bild" von damals suchen
+      if (history[j].generated) src = genSrc(history[j], history[j].generated);
+      else if (history[j].images) src = userImgSrc(history[j], 0, true);
+    }
+    if (src) runUpscale(src, upscaleFactor(h.req.text || h.content));
+    return;
+  }
+  if (h.req && h.req.kind === "image") runImage(u); else runChat();
 }
 async function copyText(text, btn) {
   text = text || "";
@@ -1020,6 +2252,12 @@ function startEdit(i, row) {
       m.req.text = t;
       m.req.body.prompt = m.req.prefix ? m.req.prefix + (t ? " " + t : "") : t;
       m.content = "🎨 " + (t || m.req.label || "") + m.req.info;
+    } else if (m.req && m.req.kind === "design") {
+      m.req.text = t; m.content = (m.req.dkind === "ad" ? "📣 " : "✨ ") + t;
+    } else if (m.req && m.req.kind === "character") {
+      m.req.text = t; m.content = "🧍 " + t;
+    } else if (m.req && m.req.kind === "upscale") {
+      m.req.text = t; m.content = "🔍 " + t;
     } else {
       m.content = t;
     }
@@ -1043,7 +2281,7 @@ function resetMask() {
 async function openMaskEditor() {
   if (!attached.length) return;
   // Referenzbild in der Groesse vorbereiten, die auch an die Bild-KI geht
-  const eng = ($("engineSel").value === "klein") ? (engines.find(e => e.id === "zimage") ? "zimage" : "checkpoint") : $("engineSel").value;
+  const eng = (["klein", "krea2"].includes($("engineSel").value)) ? (engines.find(e => e.id === "zimage") ? "zimage" : "checkpoint") : $("engineSel").value;
   const ref = mask.ref || await resizeForReference(attached[0], eng);
   const img = new Image();
   img.onload = () => {
@@ -1090,7 +2328,7 @@ $("mmDone").onclick = () => {
   const px = cd.getContext("2d").getImageData(0, 0, w, h).data;
   let any = false;
   for (let i = 3; i < px.length; i += 16) { if (px[i] > 0) { any = true; break; } }
-  if (!any) { alert("Du hast noch nichts markiert. Male mit dem Finger oder der Maus über die Stelle."); return; }
+  if (!any) { toast("Du hast noch nichts markiert. Male mit dem Finger oder der Maus über die Stelle."); return; }
   // Maske bauen: schwarz = bleibt, weiss = wird neu gemalt (mit weichem Rand)
   const white = document.createElement("canvas"); white.width = w; white.height = h;
   const wc = white.getContext("2d");
@@ -1132,16 +2370,19 @@ function pickLastImage(text) {
   if (CORRECTS.test(text) && lastGen > 0) {
     for (let i = lastGen - 1; i >= 0; i--) {
       const m = history[i];
-      if (m.images && m.images.length) return { src: "data:image/jpeg;base64," + m.images[0], original: true };
-      if (m.generated) return { src: "data:image/png;base64," + m.generated, original: true };
+      if (m.images && m.images.length) return { src: userImgSrc(m, 0, true), original: true };
+      if (m.generated) return { src: genSrc(m, m.generated), original: true };
     }
   }
   for (let i = history.length - 1; i >= 0; i--) {
     const m = history[i];
-    if (m.generated) return { src: "data:image/png;base64," + m.generated, original: false };
-    if (m.images && m.images.length) return { src: "data:image/jpeg;base64," + m.images[0], original: false };
+    if (m.generated) return { src: genSrc(m, m.generated), original: false };
+    if (m.images && m.images.length) return { src: userImgSrc(m, 0, true), original: false };
   }
   return null;
+}
+function wantsUpscaleLast(text) {
+  return autoMode && canUpscale && !ignoreLast && attached.length === 0 && !!text && UPSCALE_WORDS.test(text) && !!pickLastImage(text);
 }
 function wantsLast(text) {
   return autoMode && !ignoreLast && attached.length === 0 && !!text && REFERS.test(text) && !!pickLastImage(text);
@@ -1164,14 +2405,28 @@ function looksGerman(t) {
 }
 function suggest(text, n) {
   const t = text.toLowerCase();
-  const bestNew = has("zimage") ? "zimage" : (has("klein") ? "klein" : "checkpoint");
+  const bestNew = (ultra && has("krea2")) ? "krea2" : has("zimage") ? "zimage" : (has("klein") ? "klein" : "checkpoint");
   const name = id => (engines.find(e => e.id === id) || {}).name || id;
   const styleWords = /(stil|style|comic|anime|cartoon|gemälde|gemalt|painting|zeichnung|drawing|aquarell|watercolor|pixel ?art|3d|skizze|sketch|ölbild|oil)/;
   const similarWords = /(ähnlich|variation|variante|so wie|similar|version davon)/;
   const bgWords = /(hintergrund|background|szene|scene|strand|beach|ort|location|umgebung|bild 2|image 2|zweite)/;
+  if (n === 0 && designKind(t)) {
+    const dk = designKind(t);
+    return { design: dk, label: dk === "ad" ? "Werbung entwerfen (4 Entwürfe)" : "Logo entwerfen (4 Entwürfe)",
+      reason: dk === "ad" ? "Plakat, Social-Media-Post, Banner und Flyer – mit Name und Slogan."
+                          : "Minimal, Maskottchen, Emblem und Schriftzug – Name und Slogan denkt sich die KI aus, wenn du keinen nennst." };
+  }
+  if (CHAR_WORDS.test(t)) return { character: true, label: "Charakter mit 6 Ansichten erstellen",
+    reason: "Vorne, hinten, links, rechts, oben und unten – " + (has("klein") ? "FLUX.2 Klein hält den Charakter in allen Bildern gleich." : "jede Ansicht wird einzeln gemalt.") };
+  if (canUpscale && UPSCALE_WORDS.test(t)) {
+    const f = upscaleFactor(t);
+    const fn = f >= 3000 ? "4K" : "HD";
+    if (n >= 1) return { upscale: true, factor: fn, label: "Bild auf " + fn + " hochskalieren",
+      reason: "Dein Bild wird auf ca. " + (fn === "4K" ? "4000" : "2000") + " Pixel vergrößert und schärfer – am Inhalt ändert sich nichts." };
+  }
   if (n === 0) return {
     mode: "whole", engine: bestNew,
-    label: "Neues Bild mit " + name(bestNew),
+    label: "Neues Bild mit " + name(bestNew) + (bestNew === "krea2" ? " 💎 (dauert ca. 1 Minute)" : ""),
     reason: "Kein Bild angehängt – es wird ein neues Bild aus deinem Text gemalt." };
   if (n >= 2 && has("klein")) {
     const bg = bgWords.test(t) || !text.trim();
@@ -1183,6 +2438,7 @@ function suggest(text, n) {
   }
   if (styleWords.test(t) || similarWords.test(t)) return {
     mode: "whole", engine: bestNew === "klein" && has("zimage") ? "zimage" : bestNew, strength: 0.6,
+    // (mit 💎 Ultra malt Krea 2 das ganze Bild neu)
     label: "Ganzes Bild neu malen (60 %)",
     reason: "Du willst Stil oder Look des ganzen Bildes ändern – das Motiv bleibt grob erhalten." };
   if (has("klein")) return {
@@ -1208,14 +2464,16 @@ function updateSuggestion() {
     $("suggestText").innerHTML = "🪄 <b>Automatik an</b> – schreib, was du willst (und hänge bei Bedarf 1–2 Bilder an), dann schlage ich die passende Einstellung vor.";
     box.classList.remove("hidden"); return;
   }
-  const useLast = wantsLast(text);
+  const upLast = wantsUpscaleLast(text);
+  const useLast = upLast || wantsLast(text);
   const sgg = suggest(text, useLast ? 1 : attached.length);
   let html;
   if (useLast) {
     const li = pickLastImage(text);
     html = '<img class="lastimg" src="' + li.src + '" alt="">' +
+      (sgg.upscale ? "💡 Bei 🎨: <b>Letztes Bild auf " + sgg.factor + " hochskalieren</b> – am Inhalt ändert sich nichts" :
       "💡 Bei 🎨: <b>" + (li.original ? "Original-Bild von vorher" : "Letztes Bild") + " weiterbearbeiten</b> – " +
-      escapeHtml(sgg.label) + '. <button type="button" class="nolast" data-act="nolast">✖ nicht dieses Bild, neu erstellen</button>';
+      escapeHtml(sgg.label)) + '. <button type="button" class="nolast" data-act="nolast">✖ nicht dieses Bild, neu erstellen</button>';
   } else {
     html = "💡 Bei 🎨: <b>" + escapeHtml(sgg.label) + "</b> – " + escapeHtml(sgg.reason);
   }
@@ -1271,10 +2529,27 @@ $("imgBtn").addEventListener("click", async () => {
   let raw = input.value.trim();
   if (busy) return;
   let prefix = "";
+  if (CHAR_WORDS.test(raw)) { startCharacter(raw); return; }   // "... als Charakter erstellen"
+  if (!attached.length && designKind(raw)) { startDesign(raw, designKind(raw)); return; }   // "Logo für ..." / "Werbung für ..."
+  if (autoMode && canUpscale && UPSCALE_WORDS.test(raw) && (attached.length || wantsUpscaleLast(raw))) {
+    // "mach das Bild größer / hochskalieren": nichts neu malen, nur vergrößern
+    let src, umsg;
+    if (attached.length) {
+      umsg = attachHd({ role: "user", content: "🔍 " + raw, images: [attached[0]], req: { kind: "upscale", text: raw } });
+      src = userImgSrc(umsg, 0, true);
+    } else {
+      src = pickLastImage(raw).src;
+      umsg = { role: "user", content: "🔍 " + raw, req: { kind: "upscale", text: raw } };
+    }
+    attached = []; renderAttached(); clearInput();
+    history.push(umsg); render();
+    await runUpscale(src, upscaleFactor(raw));
+    return;
+  }
   if (autoMode) {
     if (wantsLast(raw)) {
       try { attached = [await srcToJpegB64(pickLastImage(raw).src)]; renderAttached(); }
-      catch (e) { alert(e.message); return; }
+      catch (e) { toast(e.message); return; }
     }
     const sgg = suggest(raw, attached.length);
     if (sgg.useBgPreset) prefix = BG_PRESET;
@@ -1310,7 +2585,7 @@ $("imgBtn").addEventListener("click", async () => {
   const label = prefix && !raw ? "Hintergrund aus Bild 2 übernehmen" : "";
   const umsg = { role: "user", content: "🎨 " + (raw || label) + info,
                  req: { kind: "image", text: raw, prefix, label, info, body } };
-  if (reference) umsg.images = reference2 ? [reference, reference2] : [reference];
+  if (reference) { umsg.images = reference2 ? [reference, reference2] : [reference]; attachHd(umsg); }
   attached = []; renderAttached(); clearInput();
   history.push(umsg);
   render();
@@ -1344,14 +2619,8 @@ async function runImage(idx) {
       });
       // ab Variante 2 denselben (evtl. von Gemma geschriebenen) Prompt benutzen, statt neu schreiben zu lassen
       if (result && result.usedPrompt) { body.prompt = result.usedPrompt; body.rewrite = false; }
-      const r = await fetch("/api/image", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body), signal: ctrl.signal,
-      });
-      if (r.status === 401) { showLogin(); return; }
-      const d = await r.json().catch(() => ({}));
-      if (r.status === 409) throw new DOMException("Abgebrochen", "AbortError");
-      if (!r.ok) throw new Error(d.detail || ("Fehler " + r.status));
+      const d = await postImage(body, ctrl.signal);
+      if (!d) { showLogin(); return; }
       const img = (d.images && d.images[0]) || d.image;
       prog.finish(); prog = null;
       await sleep(250);   // 100 % kurz zeigen

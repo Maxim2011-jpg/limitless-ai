@@ -61,6 +61,19 @@ elseif (Test-Path $Ollama) {
 }
 else { Fehler "Ollama nicht gefunden - bitte aus dem Startmenue starten" }
 
+# ------------------------------------------------------------- 1b. Hochskalier-Modell (einmalig laden)
+$UpDir = Join-Path $Comfy "ComfyUI\models\upscale_models"
+if ((Test-Path $UpDir) -and -not (Get-ChildItem $UpDir -File | Where-Object { $_.Extension -in ".safetensors", ".pth", ".pt" })) {
+    Schritt "Hochskalier-Modell 4x-UltraSharp (einmalig, ca. 67 MB)"
+    $UpFile = Join-Path $UpDir "4x-UltraSharp.safetensors"
+    & curl.exe -L --fail -s -o "$UpFile.part" "https://huggingface.co/Kim2091/UltraSharp/resolve/main/4x-UltraSharp.safetensors"
+    if ((Test-Path "$UpFile.part") -and ((Get-Item "$UpFile.part").Length -gt 10MB)) {
+        Move-Item "$UpFile.part" $UpFile -Force; Ok "geladen"
+    } else {
+        Remove-Item "$UpFile.part" -Force; Fehler "Download fehlgeschlagen - Hochskalieren ist erst mal nicht verfuegbar"
+    }
+}
+
 # ------------------------------------------------------------- 2. ComfyUI
 Schritt "ComfyUI (Bilder)"
 if (Port-Offen 8188) { Ok "laeuft schon" }
