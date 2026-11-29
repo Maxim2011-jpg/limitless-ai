@@ -1,0 +1,17 @@
+# Nur diese Dateien werden veroeffentlicht - alles andere bleibt auf diesem PC
+# (vor allem .env mit dem Passwort).
+/*
+!/.gitignore
+!/.gitattributes
+!/server.py
+!/static/
+!/requirements.txt
+!/start.bat
+!/tunnel.bat
+!/alles-starten.ps1
+!/Limitless AI starten.bat
+!/Aktualisieren.bat
+!/update-quelle.txt
+!/version.txt
+!/.env.example
+!/ANLEITUNG.md

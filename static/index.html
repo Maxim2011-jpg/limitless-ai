@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limitless AI</title>
+<style>
+  :root {
+    --bg: #0f1115; --panel: #171a21; --line: #262b36; --text: #e7e9ee;
+    --muted: #8b93a7; --accent: #6ea8fe; --accent2: #c79bff; --user: #22314d; --err: #ff7b7b;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .hidden { display: none !important; }
+
+  /* Login */
+  #login { height: 100%; display: grid; place-items: center; padding: 20px; }
+  .card {
+    width: 100%; max-width: 360px; background: var(--panel);
+    border: 1px solid var(--line); border-radius: 14px; padding: 28px;
+  }
+  .card h1 { margin: 0 0 6px; font-size: 22px; }
+  .card p { margin: 0 0 20px; color: var(--muted); }
+  input[type=password], textarea {
+    width: 100%; background: var(--bg); color: var(--text);
+    border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
+    font: inherit; outline: none;
+  }
+  input:focus, textarea:focus { border-color: var(--accent); }
+  button {
+    background: var(--accent); color: #0b1020; border: 0; border-radius: 10px;
+    padding: 11px 16px; font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap;
+  }
+  button:disabled { opacity: .5; cursor: default; }
+  button.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); font-weight: 500; }
+  button.img { background: var(--accent2); }
+  .card button { width: 100%; margin-top: 12px; }
+  .error { color: var(--err); margin-top: 12px; min-height: 1.4em; }
+
+  /* Chat */
+  #chat { height: 100%; display: flex; }
+  #main { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; }
+  /* Seitenleiste mit den Chats */
+  #sidebar { width: 270px; flex-shrink: 0; background: var(--panel); border-right: 1px solid var(--line);
+    display: flex; flex-direction: column; height: 100%; }
+  .sb-top { padding: 12px; border-bottom: 1px solid var(--line); }
+  .sb-top button { width: 100%; }
+  .sb-top #incogBtn { margin-top: 8px; background: transparent; color: var(--text); border: 1px dashed var(--line); font-weight: 500; }
+  .sb-top #incogBtn:hover { border-color: var(--accent2); color: var(--accent2); }
+  /* Schalter "Only Picture" */
+  .switch { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px;
+    padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; user-select: none; font-size: 14px; }
+  .switch:hover { border-color: var(--accent2); }
+  .switch input { display: none; }
+  .switch .knob { position: relative; width: 38px; height: 22px; border-radius: 11px; background: var(--line);
+    transition: background .15s; flex-shrink: 0; }
+  .switch .knob::after { content: ""; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px;
+    border-radius: 50%; background: #c9cedb; transition: transform .15s, background .15s; }
+  .switch input:checked + .knob { background: var(--accent2); }
+  .switch input:checked + .knob::after { transform: translateX(16px); background: #0b1020; }
+  .switch small { display: block; color: var(--muted); font-size: 11px; }
+  body.onlypic #imgBtn { box-shadow: 0 0 0 2px var(--accent2) inset, 0 0 12px rgba(199,155,255,.35); }
+  #incogBar { display: none; align-items: center; gap: 10px; justify-content: center; flex-wrap: wrap;
+    background: #241d33; color: #d9c7ff; border-bottom: 1px solid #3b2f55; padding: 8px 14px; font-size: 13px; }
+  #incogBar button { padding: 4px 10px; font-size: 12px; background: transparent; color: #d9c7ff; border: 1px solid #5b4a80; font-weight: 500; }
+  body.incog #incogBar { display: flex; }
+  body.incog header { border-bottom-color: #3b2f55; }
+  body.incog #input { border-color: #5b4a80; }
+  #chatList { flex: 1; overflow-y: auto; padding: 8px; }
+  .ci { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 9px; cursor: pointer; margin-bottom: 2px; }
+  .ci:hover { background: var(--line); }
+  .ci.active { background: var(--user); }
+  .ci .txt { flex: 1; min-width: 0; }
+  .ci .t { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ci .d { font-size: 11px; color: var(--muted); }
+  .ci .del { background: transparent; color: var(--muted); border: 0; padding: 4px 6px; border-radius: 6px;
+    font-size: 14px; opacity: 0; font-weight: 400; }
+  .ci:hover .del, .ci.active .del { opacity: 1; }
+  .ci .del:hover { background: rgba(255,123,123,.15); color: var(--err); }
+  @media (hover: none) { .ci .del { opacity: .7; } }
+  .sb-empty { color: var(--muted); font-size: 13px; padding: 10px; }
+  .sb-foot { padding: 10px 12px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+  .sb-foot button { margin-top: 8px; width: 100%; padding: 6px 10px; font-size: 12px; background: transparent;
+    color: var(--muted); border: 1px solid var(--line); font-weight: 500; }
+  .sb-foot button:hover { color: var(--err); border-color: var(--err); }
+  #menuBtn { display: none; padding: 6px 10px; margin-right: 8px; }
+  #sbBackdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 39; }
+  @media (max-width: 800px) {
+    #sidebar { position: fixed; left: 0; top: 0; bottom: 0; z-index: 40; width: 84%; max-width: 310px;
+      transform: translateX(-100%); transition: transform .2s ease; }
+    #sidebar.open { transform: none; box-shadow: 0 0 40px rgba(0,0,0,.6); }
+    #sbBackdrop.show { display: block; }
+    #menuBtn { display: inline-block; }
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 18px; border-bottom: 1px solid var(--line); background: var(--panel);
+  }
+  header .title { font-weight: 700; }
+  header .model { color: var(--muted); font-size: 13px; margin-left: 8px; }
+  header .actions button { padding: 6px 12px; margin-left: 6px; }
+  header .actions { display: flex; align-items: center; }
+  #engineSel {
+    background: var(--bg); color: var(--text); border: 1px solid var(--line);
+    border-radius: 10px; padding: 6px 8px; font: inherit; font-size: 13px; margin-left: 6px;
+  }
+  #messages { flex: 1; overflow-y: auto; padding: 24px 16px; }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  .msg { margin: 0 0 18px; white-space: pre-wrap; word-wrap: break-word; }
+  .msg.user {
+    background: var(--user); padding: 10px 14px; border-radius: 12px;
+    margin-left: auto; width: fit-content; max-width: 85%;
+  }
+  .msg.assistant { padding: 2px 2px; }
+  .msg.pending { color: var(--muted); font-style: italic; }
+  /* Fortschrittsleiste beim Bild-Erstellen */
+  .prog { margin-top: 8px; width: min(100%, 360px); font-style: normal; }
+  .prog .bar { height: 7px; background: var(--line); border-radius: 5px; overflow: hidden; }
+  .prog .fill { height: 100%; width: 0; border-radius: 5px; transition: width .35s ease-out;
+    background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+  .prog .pct { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .prog.done .fill { transition: width .2s; }
+  .msg.error { color: var(--err); }
+  .msg .thumbs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+  .msg .thumbs img { max-height: 140px; max-width: 220px; border-radius: 8px; display: block; }
+  .msg .gen img { max-width: 100%; border-radius: 12px; display: block; margin-bottom: 6px; }
+  .msg .gen a { color: var(--accent); font-size: 13px; text-decoration: none; }
+  /* Nachricht + Aktionsleiste (erscheint beim Drueberfahren) */
+  .msgwrap { margin: 0 0 18px; display: flex; flex-direction: column; align-items: flex-start; }
+  .msgwrap.user { align-items: flex-end; }
+  .msgwrap .msg { margin: 0; }
+  .msgwrap.assistant .msg { width: 100%; }
+  .msgacts { display: flex; gap: 2px; margin-top: 3px; opacity: 0; transition: opacity .15s; }
+  .msgwrap:hover .msgacts, .msgwrap:focus-within .msgacts { opacity: 1; }
+  @media (hover: none) { .msgacts { opacity: .6; } }
+  .msgacts button { background: transparent; color: var(--muted); border: 0; padding: 4px 8px;
+    border-radius: 7px; font-size: 12.5px; font-weight: 500; }
+  .msgacts button:hover { background: var(--line); color: var(--text); }
+  .msgacts button:disabled { opacity: .35; }
+  .editbox { width: min(100%, 600px); display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+  .editbox textarea { min-height: 70px; resize: vertical; }
+  .editbox .btns { display: flex; gap: 6px; }
+  .editbox .btns button { padding: 7px 14px; font-size: 13px; }
+  .msg.assistant.error { color: var(--err); }
+  .stopped { color: var(--muted); font-style: italic; }
+  /* mehrere Varianten als Raster */
+  .msg .gen.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .msg .gen.grid .used { grid-column: 1 / -1; }
+  .msg .gen .cell { display: flex; flex-direction: column; gap: 4px; }
+  /* Unterzeile: Varianten + Gemma-Schalter */
+  .subrow { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 6px; }
+  .seg { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 12px; }
+  .seg button { background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 7px;
+    padding: 2px 9px; font-size: 12px; font-weight: 600; }
+  .seg button.on { background: var(--accent2); color: #0b1020; border-color: var(--accent2); }
+  #rewriteBox { margin-top: 0; }
+  button.stop { background: var(--err); color: #2a0b0b; }
+  .msg .thumb { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+  .editBtn { background: transparent; color: var(--accent); border: 1px solid var(--line); border-radius: 8px;
+    padding: 3px 8px; font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+  .editBtn:hover { border-color: var(--accent); }
+  .msg .gen .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .msg .gen .used { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .empty { color: var(--muted); text-align: center; margin-top: 16vh; }
+
+  form#ask { border-top: 1px solid var(--line); padding: 12px 16px; background: var(--panel); }
+  #attached { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  #attached:empty { display: none; }
+  .att { position: relative; }
+  .att img { height: 64px; border-radius: 8px; display: block; }
+  .att button {
+    position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; padding: 0;
+    border-radius: 50%; background: #333; color: #fff; font-size: 13px; line-height: 22px;
+  }
+  #rewriteBox { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; margin-top: 6px; cursor: pointer; width: fit-content; }
+  #rewriteBox input { accent-color: var(--accent2); }
+  #refPanel {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+    padding: 8px 12px; margin-bottom: 8px; font-size: 13px; color: var(--muted);
+  }
+  #refPanel input[type=range] { flex: 1; min-width: 140px; accent-color: var(--accent2); }
+  #refLabel { color: var(--text); min-width: 210px; }
+  #refPanel { flex-direction: column; align-items: stretch; }
+  #refPanel .line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  #refPanel .modes label { display: inline-flex; align-items: center; gap: 4px; color: var(--text); cursor: pointer;
+    border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; }
+  #refPanel .modes input { accent-color: var(--accent2); }
+  #maskBtn { padding: 6px 12px; background: var(--accent2); font-size: 13px; }
+  #maskState { color: var(--text); }
+  #editHint { color: var(--text); }
+  #suggestBox { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px;
+    background: var(--bg); border: 1px solid var(--line); border-left: 3px solid var(--accent2);
+    border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; color: var(--muted); }
+  #suggestBox b { color: var(--text); }
+  #suggestBox .grow { flex: 1; min-width: 180px; }
+  #suggestBox button { padding: 5px 10px; font-size: 12px; }
+  #suggestBox .lastimg { height: 40px; border-radius: 6px; vertical-align: middle; margin-right: 6px; }
+  #suggestBox .nolast { background: transparent; color: var(--muted); border: 1px solid var(--line); padding: 3px 8px; margin-left: 6px; }
+  .manual-only.auto-hide { display: none !important; }
+  #bgBtn { padding: 6px 12px; background: var(--accent2); font-size: 13px; }
+  .att .num { position: absolute; left: 4px; bottom: 4px; background: rgba(0,0,0,.7); color: #fff;
+    font-size: 11px; padding: 1px 5px; border-radius: 6px; }
+
+  /* Mal-Werkzeug zum Markieren */
+  #maskModal { position: fixed; inset: 0; background: rgba(0,0,0,.82); z-index: 50;
+    display: flex; align-items: center; justify-content: center; padding: 10px; }
+  .mm-box { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px;
+    width: 100%; max-width: 900px; max-height: 100%; display: flex; flex-direction: column; gap: 10px; }
+  .mm-top { font-weight: 600; }
+  .mm-top small { color: var(--muted); font-weight: 400; display: block; }
+  .mm-stage { position: relative; align-self: center; touch-action: none; line-height: 0; }
+  .mm-stage canvas { max-width: 100%; max-height: 62vh; border-radius: 8px; display: block; }
+  #mmDraw { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: .5; cursor: crosshair; touch-action: none; }
+  .mm-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; color: var(--muted); font-size: 13px; }
+  .mm-tools input[type=range] { width: 120px; accent-color: var(--accent2); }
+  .mm-tools button { padding: 7px 12px; font-size: 13px; }
+  .mm-tools .on { background: var(--accent2); color: #0b1020; }
+  .mm-tools .spacer { flex: 1; }
+  .row { display: flex; gap: 8px; align-items: flex-end; }
+  .row textarea { resize: none; max-height: 200px; }
+  #attachBtn { padding: 11px 13px; font-size: 18px; line-height: 1; }
+  .hint { color: var(--muted); font-size: 12px; margin-top: 6px; }
+  @media (max-width: 560px) {
+    .hint { display: none; } #imgBtn .long { display: none; }
+    header { flex-wrap: wrap; gap: 8px; padding: 10px 12px; }
+    header .model { display: none; }
+    header .actions { width: 100%; }
+    #engineSel { flex: 1; min-width: 0; margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div id="login" class="hidden">
+  <form class="card" id="loginForm">
+    <h1 class="aiName">Limitless AI</h1>
+    <p>Bitte Passwort eingeben.</p>
+    <input type="password" id="pw" placeholder="Passwort" autocomplete="current-password" autofocus>
+    <button type="submit" id="loginBtn">Einloggen</button>
+    <div class="error" id="loginErr"></div>
+  </form>
+</div>
+
+<div id="chat" class="hidden">
+  <aside id="sidebar">
+    <div class="sb-top"><button type="button" id="newChatBtn">＋ Neuer Chat</button>
+      <button type="button" id="incogBtn" title="Chat, der nirgends gespeichert wird">🕶 Inkognito-Chat</button>
+      <label class="switch" title="Wenn an: Enter erstellt ein Bild. Der Senden-Knopf schickt weiterhin Text.">
+        <span>🎨 Only Picture<small>Enter = Bild erstellen</small></span>
+        <input type="checkbox" id="onlyPic"><span class="knob"></span>
+      </label></div>
+    <div id="chatList"></div>
+    <div class="sb-foot">🔒 Deine Chats werden nur hier in diesem Browser gespeichert – nicht auf dem Server.
+      <button type="button" id="clearAllBtn">🗑 Alle Chats löschen</button></div>
+  </aside>
+  <div id="sbBackdrop"></div>
+  <div id="main">
+  <header>
+    <div><button type="button" id="menuBtn" class="ghost" title="Chats">☰</button><span class="title aiName">Limitless AI</span><span class="model" id="modelName"></span></div>
+    <div class="actions">
+      <select id="engineSel" class="hidden manual-only" title="Welche Bild-KI 🎨 benutzt"></select>
+      <button id="newBtn" class="ghost" type="button">Neuer Chat</button>
+      <button id="logoutBtn" class="ghost" type="button">Abmelden</button>
+    </div>
+  </header>
+  <div id="incogBar">🕶 <b>Inkognito</b> – dieser Chat wird nirgends gespeichert und ist weg, sobald du ihn verlässt oder die Seite neu lädst.
+    <button type="button" id="incogEnd">Beenden</button></div>
+  <div id="messages"><div class="wrap" id="list"></div></div>
+  <form id="ask">
+    <div class="wrap">
+      <div id="attached"></div>
+      <div id="refPanel" class="hidden manual-only" title="Gilt nur für 🎨 Bild erstellen: das erste angehängte Bild wird als Ausgangsbild benutzt">
+        <div class="line modes">
+          <span>🎨 Mit dem Bild:</span>
+          <label><input type="radio" name="refMode" value="whole" checked> Ganzes Bild verändern</label>
+          <label><input type="radio" name="refMode" value="mask"> 🖌️ Stelle markieren</label>
+          <label id="editModeLbl" class="hidden"><input type="radio" name="refMode" value="edit"> ✨ FLUX.2 Klein bearbeitet</label>
+        </div>
+        <div class="line" id="maskRow">
+          <button type="button" id="maskBtn">🖌️ Stelle markieren …</button>
+          <span id="maskState">noch nichts markiert</span>
+        </div>
+        <div class="line" id="strengthRow">
+          <span id="strengthTitle">Veränderung:</span>
+          <input type="range" id="strength" min="0.15" max="1" step="0.05" value="0.45">
+          <span id="refLabel"></span>
+        </div>
+        <div class="line" id="editHint"><span id="editHintText"></span>
+          <button type="button" id="bgBtn" class="hidden">🏖️ Hintergrund aus Bild 2 übernehmen</button></div>
+      </div>
+      <div id="suggestBox" class="hidden">
+        <span class="grow" id="suggestText"></span>
+        <button type="button" class="ghost" id="modeToggle">⚙️ Selbst einstellen</button>
+      </div>
+      <div class="row">
+        <button type="button" id="attachBtn" class="ghost" title="Bild anhängen">📎</button>
+        <input type="file" id="fileInput" accept="image/*" multiple hidden>
+        <textarea id="input" rows="1" placeholder="Nachricht oder Bildbeschreibung …"></textarea>
+        <button type="submit" id="sendBtn">Senden</button>
+        <button type="button" id="imgBtn" class="img" title="Aus dem Text ein Bild erstellen">🎨<span class="long"> Bild erstellen</span></button>
+        <button type="button" id="stopBtn" class="stop hidden" title="Aktuelle Aufgabe abbrechen">⏹ Stopp</button>
+      </div>
+      <div class="subrow">
+        <div class="seg" id="varSel" title="Wie viele Bilder 🎨 auf einmal erstellt">
+          <span>🎨 Varianten</span>
+          <button type="button" data-n="1" class="on">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button>
+        </div>
+        <label id="rewriteBox" class="manual-only" title="Aus: dein Text geht 1:1 an die Bild-KI. An: Gemma schreibt daraus einen englischen Prompt (sieht dabei auch dein Referenzbild).">
+          <input type="checkbox" id="rewrite"> Gemma schreibt den Bild-Prompt
+        </label>
+      </div>
+      <div class="hint" id="hintText">Enter = senden · Shift+Enter = neue Zeile · 📎 oder Einfügen (Strg+V) = Bild an die KI schicken · 🎨 = Bild aus deiner Beschreibung erstellen (mit 📎-Bild = Bild verändern)</div>
+    </div>
+  </form>
+  </div>
+</div>
+
+<div id="maskModal" class="hidden">
+  <div class="mm-box">
+    <div class="mm-top">Male über die Stelle, die sich ändern soll
+      <small>Nur der rote Bereich wird neu gemalt, alles andere bleibt genau gleich. Lieber etwas großzügiger markieren.</small></div>
+    <div class="mm-stage" id="mmStage"><canvas id="mmImg"></canvas><canvas id="mmDraw"></canvas></div>
+    <div class="mm-tools">
+      <span>Pinsel</span><input type="range" id="mmSize" min="1" max="15" value="5">
+      <button type="button" class="ghost" id="mmErase">Radierer</button>
+      <button type="button" class="ghost" id="mmClear">Alles löschen</button>
+      <span class="spacer"></span>
+      <button type="button" class="ghost" id="mmCancel">Abbrechen</button>
+      <button type="button" id="mmDone">Fertig</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+// Verlauf: {role, content, images?: [b64jpeg], generated?: b64png, usedPrompt?}
+let history = [];
+let attached = [];   // Base64-JPEGs, die mit der naechsten Nachricht mitgehen
+let busy = false;
+let refMaxPixels = 512 * 768;  // wird beim Login vom Server ueberschrieben
+let engines = [];               // verfuegbare Bild-KIs vom Server
+
+// ---------------------------------------------------------------- Login
+async function checkLogin() {
+  const d = await (await fetch("/api/me")).json();
+  if (d.name) {   // Name der KI vom Server (AI_NAME in der .env)
+    document.title = d.name;
+    document.querySelectorAll(".aiName").forEach(el => el.textContent = d.name);
+  }
+  if (d.loggedIn) showChat(d); else showLogin();
+}
+function showLogin() {
+  $("chat").classList.add("hidden");
+  $("login").classList.remove("hidden");
+  $("pw").focus();
+}
+function showChat(d) {
+  $("login").classList.add("hidden");
+  $("chat").classList.remove("hidden");
+  $("modelName").textContent = d.model ? "· " + d.model : "";
+  if (d.refMaxPixels) refMaxPixels = d.refMaxPixels;
+  engines = d.engines || [];
+  const sel = $("engineSel");
+  const prev = sel.value;
+  sel.textContent = "";
+  for (const e of engines) {
+    const o = document.createElement("option");
+    o.value = e.id; o.textContent = "🎨 " + e.name;
+    sel.appendChild(o);
+  }
+  if (prev && engines.some(e => e.id === prev)) sel.value = prev;
+  sel.classList.toggle("hidden", engines.length < 2);
+  const canEdit = engines.some(e => e.canEdit);
+  $("editModeLbl").classList.toggle("hidden", !canEdit);
+  if (!canEdit && refMode() === "edit") document.querySelector('input[name=refMode][value=whole]').checked = true;
+  updateModeUI();
+  updateSuggestion();
+  render(false);
+  loadChats();
+  $("input").focus();
+}
+$("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("loginErr").textContent = "";
+  $("loginBtn").disabled = true;
+  try {
+    const r = await fetch("/api/login", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password: $("pw").value }),
+    });
+    const d = await r.json();
+    if (d.ok) { $("pw").value = ""; checkLogin(); }
+    else $("loginErr").textContent = d.error || "Login fehlgeschlagen.";
+  } catch { $("loginErr").textContent = "Server nicht erreichbar."; }
+  $("loginBtn").disabled = false;
+});
+$("logoutBtn").addEventListener("click", async () => {
+  await fetch("/api/logout", { method: "POST" });
+  clearTimeout(saveTimer); await saveCurrent();
+  setIncognito(false);
+  history = []; currentId = null; attached = []; renderAttached();
+  showLogin();
+});
+$("newBtn").addEventListener("click", () => newChat());
+
+// ---------------------------------------------------------------- Chats speichern (nur im Browser, IndexedDB)
+const ChatDB = (() => {
+  let dbp = null, broken = false;
+  function open() {
+    if (!dbp) dbp = new Promise((res, rej) => {
+      try {
+        const r = indexedDB.open("limitless-ai-chats", 1);
+        r.onupgradeneeded = () => r.result.createObjectStore("chats", { keyPath: "id" });
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => rej(r.error);
+      } catch (e) { rej(e); }
+    });
+    return dbp;
+  }
+  async function run(mode, fn) {
+    if (broken) return null;
+    try {
+      const db = await open();
+      return await new Promise((res, rej) => {
+        const t = db.transaction("chats", mode);
+        const req = fn(t.objectStore("chats"));
+        t.oncomplete = () => res(req ? req.result : null);
+        t.onerror = () => rej(t.error);
+        t.onabort = () => rej(t.error);
+      });
+    } catch (e) { console.warn("Chat-Speicher nicht verfuegbar:", e); broken = true; return null; }
+  }
+  return {
+    all: () => run("readonly", st => st.getAll()),
+    put: (c) => run("readwrite", st => st.put(c)),
+    del: (id) => run("readwrite", st => st.delete(id)),
+    clear: () => run("readwrite", st => st.clear()),
+    get broken() { return broken; },
+  };
+})();
+
+let incognito = false;   // Inkognito-Chat: wird weder im Browser noch sonstwo gespeichert
+let chats = [];          // [{id, title, created, updated}] - nur die Liste, Nachrichten liegen in der DB
+let currentId = null;    // aktuell offener Chat (null = neuer, noch nicht gespeicherter Chat)
+let chatStore = {};      // id -> komplettes Chat-Objekt (inkl. Nachrichten)
+let saveTimer = null;
+
+function chatTitle(msgs) {
+  const u = msgs.find(m => m.role === "user");
+  if (!u) return "Neuer Chat";
+  let t = (u.req && u.req.kind === "image") ? "🎨 " + (u.req.text || u.req.label || "Bild") : u.content;
+  t = (t || "").replace(/\s+/g, " ").trim();
+  if (!t && u.images) t = "📎 Bild";
+  return t.length > 48 ? t.slice(0, 46) + "…" : (t || "Neuer Chat");
+}
+async function loadChats() {
+  const all = (await ChatDB.all()) || [];
+  chatStore = {};
+  for (const c of all) chatStore[c.id] = c;
+  chats = all.map(c => ({ id: c.id, title: c.title, created: c.created, updated: c.updated }))
+             .sort((a, b) => b.updated - a.updated);
+  renderChatList();
+}
+function scheduleSave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveCurrent, 300);
+}
+async function saveCurrent() {
+  if (incognito) return;                       // Inkognito: niemals speichern
+  if (!history.length) return;                 // leere Chats nicht speichern
+  const now = Date.now();
+  if (!currentId) {
+    currentId = now.toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+  const old = chatStore[currentId];
+  const c = { id: currentId, title: chatTitle(history), created: old ? old.created : now,
+              updated: now, messages: history };
+  chatStore[currentId] = c;
+  const meta = { id: c.id, title: c.title, created: c.created, updated: c.updated };
+  chats = [meta, ...chats.filter(x => x.id !== c.id)];
+  renderChatList();
+  await ChatDB.put(c);
+}
+function fmtDate(ts) {
+  const d = new Date(ts), now = new Date();
+  if (d.toDateString() === now.toDateString()) return "heute " + d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+  const y = new Date(now); y.setDate(now.getDate() - 1);
+  if (d.toDateString() === y.toDateString()) return "gestern";
+  return d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "2-digit" });
+}
+function renderChatList() {
+  const box = $("chatList");
+  box.textContent = "";
+  if (!chats.length) {
+    const e = document.createElement("div"); e.className = "sb-empty";
+    e.textContent = ChatDB.broken ? "Dieser Browser erlaubt kein Speichern – Chats gehen beim Neuladen verloren."
+                                  : "Noch keine Chats.";
+    box.appendChild(e);
+  }
+  for (const c of chats) {
+    const it = document.createElement("div");
+    it.className = "ci" + (c.id === currentId && !incognito ? " active" : "");
+    const txt = document.createElement("div"); txt.className = "txt";
+    const t = document.createElement("div"); t.className = "t"; t.textContent = c.title;
+    const d = document.createElement("div"); d.className = "d"; d.textContent = fmtDate(c.updated);
+    txt.append(t, d);
+    const del = document.createElement("button");
+    del.type = "button"; del.className = "del"; del.textContent = "🗑"; del.title = "Chat löschen";
+    del.onclick = (e) => { e.stopPropagation(); deleteChat(c.id); };
+    it.append(txt, del);
+    it.onclick = () => openChat(c.id);
+    box.appendChild(it);
+  }
+  $("clearAllBtn").classList.toggle("hidden", !chats.length);
+}
+function setIncognito(on) {
+  incognito = on;
+  document.body.classList.toggle("incog", on);
+}
+// Inkognito-Chat mit Inhalt verlassen? Kurz nachfragen, weil er danach weg ist.
+function leaveIncognitoOk() {
+  if (!incognito || !history.length) return true;
+  return confirm("Inkognito-Chat verlassen? Er wird nicht gespeichert und ist danach weg.");
+}
+function closeSidebar() { $("sidebar").classList.remove("open"); $("sbBackdrop").classList.remove("show"); }
+function openChat(id) {
+  if (busy) return;
+  if (id === currentId && !incognito) { closeSidebar(); return; }
+  const c = chatStore[id];
+  if (!c) return;
+  if (!leaveIncognitoOk()) return;
+  setIncognito(false);
+  clearTimeout(saveTimer);
+  currentId = id;
+  history = c.messages || [];
+  attached = []; renderAttached(); clearInput();
+  render(false); renderChatList(); closeSidebar(); scrollDown();
+}
+function newChat(incog = false) {
+  if (busy) return;
+  if (!leaveIncognitoOk()) return;
+  clearTimeout(saveTimer);
+  setIncognito(incog);
+  currentId = null; history = [];
+  attached = []; renderAttached(); clearInput();
+  render(false); renderChatList(); closeSidebar(); input.focus();
+}
+async function deleteChat(id) {
+  if (busy && id === currentId) return;
+  const c = chats.find(x => x.id === id);
+  if (!confirm("Chat „" + (c ? c.title : "") + "“ wirklich löschen? Das kann nicht rückgängig gemacht werden.")) return;
+  await ChatDB.del(id);
+  delete chatStore[id];
+  chats = chats.filter(x => x.id !== id);
+  if (id === currentId) { currentId = null; history = []; render(false); }
+  renderChatList();
+}
+$("newChatBtn").onclick = () => newChat();
+$("incogBtn").onclick = () => newChat(true);
+$("incogEnd").onclick = () => newChat(false);
+$("clearAllBtn").onclick = async () => {
+  if (busy) return;
+  if (!confirm("Wirklich ALLE Chats in diesem Browser löschen? Das kann nicht rückgängig gemacht werden.")) return;
+  await ChatDB.clear();
+  chatStore = {}; chats = []; currentId = null; history = [];
+  setIncognito(false);
+  render(false); renderChatList();
+};
+$("menuBtn").onclick = () => { $("sidebar").classList.add("open"); $("sbBackdrop").classList.add("show"); };
+$("sbBackdrop").onclick = closeSidebar;
+
+// ---------------------------------------------------------------- Anzeige
+function render(save = true) {
+  if (save && typeof scheduleSave === "function") scheduleSave();
+  const list = $("list");
+  list.textContent = "";
+  if (!history.length) {
+    const e = document.createElement("div");
+    e.className = "empty";
+    e.textContent = incognito
+      ? "🕶 Inkognito-Chat. Nichts hiervon wird gespeichert – frag, was du willst."
+      : "Hi, ich bin " + document.title + ". Stell eine Frage, schick ein Bild mit 📎 oder lass mit 🎨 ein Bild erstellen.";
+    list.appendChild(e);
+    return;
+  }
+  history.forEach((m, i) => list.appendChild(messageRow(m, i)));
+}
+
+// Nachricht mit Aktionsleiste darunter
+function messageRow(m, i) {
+  const w = document.createElement("div");
+  w.className = "msgwrap " + m.role;
+  w.appendChild(bubble(m));
+  const acts = document.createElement("div");
+  acts.className = "msgacts";
+  const add = (label, title, fn) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = label; b.title = title;
+    b.onclick = (e) => fn(e.currentTarget);
+    acts.appendChild(b);
+  };
+  if (m.role === "user") {
+    add("🔁 Erneut senden", "Diese Nachricht nochmal abschicken", () => resend(i));
+    add("📋 Kopieren", "Text kopieren", (b) => copyText(m.req && m.req.kind === "image" ? m.req.text : m.content, b));
+    add("✏️ Bearbeiten", "Nachricht ändern und neu abschicken", () => startEdit(i, w));
+  } else if (m.error) {
+    add("🔁 Erneut versuchen", "Die Anfrage nochmal schicken", () => resend(i));
+  } else if (m.generated) {
+    add("🔁 Neu erstellen", "Mit denselben Einstellungen neue Bilder erstellen", () => resend(i));
+    if (m.usedPrompt) add("📋 Prompt kopieren", "Den benutzten Prompt kopieren", (b) => copyText(m.usedPrompt, b));
+  } else {
+    add("📋 Kopieren", "Antwort kopieren", (b) => copyText(m.content, b));
+    add("🔁 Neu generieren", "Eine neue Antwort auf dieselbe Frage", () => resend(i));
+  }
+  w.appendChild(acts);
+  return w;
+}
+
+function bubble(m) {
+  const d = document.createElement("div");
+  d.className = "msg " + m.role;
+  if (m.images && m.images.length) {
+    const t = document.createElement("div");
+    t.className = "thumbs";
+    for (const b of m.images) {
+      const w = document.createElement("div"); w.className = "thumb";
+      const i = document.createElement("img");
+      i.src = "data:image/jpeg;base64," + b;
+      w.append(i, editButton("data:image/jpeg;base64," + b));
+      t.appendChild(w);
+    }
+    d.appendChild(t);
+  }
+  if (m.generated) {
+    const g = document.createElement("div");
+    const list = (m.variants && m.variants.length) ? m.variants : [m.generated];
+    g.className = "gen" + (list.length > 1 ? " grid" : "");
+    list.forEach((b64, n) => {
+      const cell = document.createElement("div"); cell.className = "cell";
+      const src = "data:image/png;base64," + b64;
+      const i = document.createElement("img");
+      i.src = src;
+      const a = document.createElement("a");
+      a.href = src; a.download = "meine-ki-" + Date.now() + (list.length > 1 ? "-" + (n + 1) : "") + ".png";
+      a.textContent = "⬇ Herunterladen";
+      const act = document.createElement("div"); act.className = "actions";
+      act.append(editButton(src), a);
+      cell.append(i, act);
+      g.appendChild(cell);
+    });
+    if (m.usedPrompt) {
+      const u = document.createElement("div");
+      u.className = "used"; u.textContent = "Prompt: " + m.usedPrompt;
+      g.appendChild(u);
+    }
+    d.appendChild(g);
+  } else {
+    if (m.error) d.classList.add("error");
+    d.appendChild(document.createTextNode(m.content));  // Text nie als HTML -> sicher
+    if (m.stopped) {
+      const st = document.createElement("div"); st.className = "stopped"; st.textContent = "(abgebrochen)";
+      d.appendChild(st);
+    }
+  }
+  return d;
+}
+
+// Knopf unter jedem Bild: Bild wieder anhaengen, um es weiterzubearbeiten
+function editButton(src) {
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "editBtn"; btn.textContent = "✏️ Weiterbearbeiten";
+  btn.title = "Dieses Bild wieder anhängen, um es zu verändern";
+  btn.onclick = async () => {
+    if (busy) return;
+    try {
+      const b64 = await srcToJpegB64(src);
+      if (attached.includes(b64)) { input.focus(); return; }
+      if (attached.length >= 4) attached.shift();
+      attached.push(b64);
+      renderAttached();
+      input.focus();
+      $("ask").scrollIntoView({ block: "end", behavior: "smooth" });
+    } catch (e) { alert(e.message); }
+  };
+  return btn;
+}
+
+function addPending(text) {
+  const d = document.createElement("div");
+  d.className = "msg assistant pending";
+  d.textContent = text;
+  $("list").appendChild(d);
+  scrollDown();
+  return d;
+}
+// ---------------------------------------------------------------- Fortschrittsleiste (geschaetzt)
+// Laeuft am Anfang zuegig, wird dann langsamer und wartet bei ~95 %, bis das Bild wirklich fertig ist.
+// Das Tempo richtet sich danach, wie lange Bilder mit dieser Bild-KI bisher gedauert haben.
+function expectedSeconds(key) {
+  try { const v = parseFloat(localStorage.getItem("kiDur_" + key)); if (v > 0) return v; } catch {}
+  return { zimage: 12, klein: 8, checkpoint: 6 }[key] || 12;
+}
+function rememberSeconds(key, sec) {
+  if (!(sec > 0.5 && sec < 600)) return;
+  const old = expectedSeconds(key);
+  try { localStorage.setItem("kiDur_" + key, String(Math.round((old * 0.6 + sec * 0.4) * 10) / 10)); } catch {}
+}
+function startProgress(el, key) {
+  const box = document.createElement("div"); box.className = "prog";
+  box.innerHTML = '<div class="bar"><div class="fill"></div></div><div class="pct"><span class="p">0 %</span><span class="t"></span></div>';
+  el.appendChild(box);
+  const fill = box.querySelector(".fill"), p = box.querySelector(".p"), tEl = box.querySelector(".t");
+  const exp = expectedSeconds(key), t0 = performance.now();
+  const tick = () => {
+    const sec = (performance.now() - t0) / 1000;
+    // bei der erwarteten Zeit ca. 90 %, danach kriecht es Richtung 99 %
+    let pct = 95 * (1 - Math.exp(-2.4 * sec / exp));
+    if (sec > exp) pct = Math.max(pct, Math.min(99, 90 + (sec - exp) / exp * 6));
+    fill.style.width = pct.toFixed(1) + "%";
+    p.textContent = Math.floor(pct) + " %";
+    tEl.textContent = Math.floor(sec) + " s";
+  };
+  tick();
+  const timer = setInterval(tick, 200);
+  return {
+    finish() {   // auf 100 % springen und Dauer merken
+      clearInterval(timer);
+      box.classList.add("done");
+      fill.style.width = "100%"; p.textContent = "100 %";
+      rememberSeconds(key, (performance.now() - t0) / 1000);
+    },
+    stop() { clearInterval(timer); },
+  };
+}
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+function showError(el, text) { el.className = "msg assistant error"; el.textContent = "[" + text + "]"; }
+function scrollDown() { const m = $("messages"); m.scrollTop = m.scrollHeight; }
+
+// ---------------------------------------------------------------- Bilder anhaengen
+function fileToB64(file) {
+  // verkleinert auf max. 1280 px und macht ein JPEG draus -> schneller Upload
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const max = 1280;
+      const s = Math.min(1, max / Math.max(img.width, img.height));
+      const w = Math.round(img.width * s), h = Math.round(img.height * s);
+      const c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(img.src);
+      resolve(c.toDataURL("image/jpeg", 0.88).split(",")[1]);
+    };
+    img.onerror = () => reject(new Error("Bild konnte nicht gelesen werden"));
+    img.src = URL.createObjectURL(file);
+  });
+}
+// Referenzbild auf die Pixelzahl des Bildmodells bringen, Seiten durch 8 teilbar (braucht die Bild-KI)
+function resizeForReference(b64, engineId) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const eng = engines.find(e => e.id === (engineId || $("engineSel").value));
+      const maxPx = eng ? eng.refMaxPixels : refMaxPixels;
+      const s = Math.sqrt(maxPx / (img.width * img.height));
+      const w = Math.max(64, Math.round(img.width * s / 8) * 8);
+      const h = Math.max(64, Math.round(img.height * s / 8) * 8);
+      const c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      c.getContext("2d").drawImage(img, 0, 0, w, h);
+      resolve(c.toDataURL("image/jpeg", 0.92).split(",")[1]);
+    };
+    img.onerror = () => reject(new Error("Referenzbild konnte nicht verarbeitet werden"));
+    img.src = "data:image/jpeg;base64," + b64;
+  });
+}
+
+async function addFiles(files) {
+  for (const f of files) {
+    if (!f.type.startsWith("image/")) continue;
+    if (attached.length >= 4) break;
+    try { attached.push(await fileToB64(f)); } catch (e) { alert(e.message); }
+  }
+  renderAttached();
+}
+function refMode() {
+  const r = document.querySelector('input[name=refMode]:checked');
+  return r ? r.value : "whole";
+}
+let wholeStrength = 0.45, maskStrength = 0.9;
+function updateModeUI() {
+  const m = refMode();
+  $("maskRow").classList.toggle("hidden", m !== "mask");
+  $("strengthRow").classList.toggle("hidden", m === "edit");
+  $("editHint").classList.toggle("hidden", m !== "edit");
+  const two = attached.length >= 2;
+  $("editHintText").textContent = two
+    ? "Klein bekommt beide Bilder. Bild 1 wird bearbeitet, Bild 2 ist die Vorlage (z. B. der Hintergrund). Schreib auf Englisch, was passieren soll – oder nimm den Knopf:"
+    : "Schreib einfach, was anders sein soll – am besten auf Englisch, z. B. „add a large face tattoo“ oder „put the person on a sunny beach in Mallorca“. Der Rest des Bildes bleibt.";
+  $("bgBtn").classList.toggle("hidden", !two);
+  $("strengthTitle").textContent = m === "mask" ? "Wie stark die Stelle neu gemalt wird:" : "Veränderung:";
+  $("strength").value = m === "mask" ? maskStrength : wholeStrength;
+  updateStrengthLabel();
+}
+document.querySelectorAll('input[name=refMode]').forEach(r => r.addEventListener("change", () => {
+  updateModeUI();
+  if (refMode() === "mask" && !mask.b64 && attached.length) openMaskEditor();
+}));
+function strengthText(v) {
+  if (refMode() === "mask") {
+    if (v < 0.6) return "nur leicht angepasst";
+    if (v < 0.85) return "deutlich neu gemalt";
+    return "komplett neu gemalt (empfohlen für neue Dinge)";
+  }
+  if (v < 0.3) return "Bild komplett übernehmen, nur winzige Änderungen";
+  if (v < 0.5) return "Bild bleibt erhalten, gewünschte Änderungen";
+  if (v < 0.7) return "Orientiert sich am Bild, deutlich verändert";
+  return "Nur grobe Vorlage, fast neues Bild";
+}
+function updateStrengthLabel() {
+  const v = parseFloat($("strength").value);
+  if (refMode() === "mask") maskStrength = v; else wholeStrength = v;
+  $("refLabel").textContent = Math.round(v * 100) + " % – " + strengthText(v);
+}
+$("strength").addEventListener("input", updateStrengthLabel);
+updateStrengthLabel();
+
+let lastRefForMask = null;
+function renderAttached() {
+  $("refPanel").classList.toggle("hidden", attached.length === 0);
+  if (attached[0] !== lastRefForMask) { resetMask(); lastRefForMask = attached[0] || null; }
+  const box = $("attached");
+  box.textContent = "";
+  attached.forEach((b, idx) => {
+    const wrap = document.createElement("div"); wrap.className = "att";
+    const i = document.createElement("img"); i.src = "data:image/jpeg;base64," + b;
+    const x = document.createElement("button"); x.type = "button"; x.textContent = "×";
+    x.onclick = () => { attached.splice(idx, 1); renderAttached(); };
+    wrap.append(i, x);
+    if (attached.length > 1) {
+      const n = document.createElement("span"); n.className = "num"; n.textContent = "Bild " + (idx + 1);
+      wrap.appendChild(n);
+    }
+    box.appendChild(wrap);
+  });
+  updateModeUI();
+  if (typeof updateSuggestion === "function") updateSuggestion();
+}
+$("attachBtn").onclick = () => $("fileInput").click();
+$("fileInput").onchange = (e) => { addFiles([...e.target.files]); e.target.value = ""; };
+document.addEventListener("paste", (e) => {
+  const files = [...(e.clipboardData?.files || [])].filter(f => f.type.startsWith("image/"));
+  if (files.length && !$("chat").classList.contains("hidden")) { e.preventDefault(); addFiles(files); }
+});
+$("messages").addEventListener("dragover", (e) => e.preventDefault());
+$("messages").addEventListener("drop", (e) => { e.preventDefault(); addFiles([...e.dataTransfer.files]); });
+
+// ---------------------------------------------------------------- Eingabe
+const input = $("input");
+input.addEventListener("input", () => {
+  input.style.height = "auto";
+  input.style.height = Math.min(input.scrollHeight, 200) + "px";
+});
+input.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    if (onlyPicture) { if (!busy) $("imgBtn").click(); }   // Only Picture: Enter = Bild erstellen
+    else $("ask").requestSubmit();
+  }
+});
+let currentAbort = null;   // AbortController der laufenden Anfrage
+let currentJob = null;     // Auftrags-Nummer eines laufenden Bildes (fuer echten Abbruch in ComfyUI)
+function setBusy(b) {
+  busy = b;
+  $("attachBtn").disabled = b;
+  $("sendBtn").classList.toggle("hidden", b);
+  $("imgBtn").classList.toggle("hidden", b);
+  $("stopBtn").classList.toggle("hidden", !b);
+  document.querySelectorAll(".msgacts button").forEach(x => x.disabled = b);
+}
+$("stopBtn").onclick = () => {
+  if (currentJob) {
+    fetch("/api/cancel", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ job: currentJob }) }).catch(() => {});
+  }
+  if (currentAbort) currentAbort.abort();
+};
+function newJobId() {
+  try { return crypto.randomUUID(); } catch { return Date.now().toString(36) + Math.random().toString(36).slice(2); }
+}
+function clearInput() {
+  input.value = ""; input.style.height = "auto";
+  if (typeof ignoreLast !== "undefined") ignoreLast = false;
+  if (typeof updateSuggestion === "function") updateSuggestion();
+}
+
+// ---------------------------------------------------------------- Chat senden
+// Verlauf fuer die KI: Fehler-Meldungen weglassen, erstellte Bilder nur als kurzer Text
+function chatMessages(list) {
+  return list.filter(m => !m.error).map(m => {
+    const o = { role: m.role, content: m.generated ? "[Bild erstellt: " + (m.usedPrompt || m.content) + "]" : m.content };
+    if (m.images) o.images = m.images;
+    return o;
+  });
+}
+function contextFor(idx) {
+  return chatMessages(history.slice(Math.max(0, idx - 8), idx)).map(m => ({ role: m.role, content: m.content }));
+}
+
+$("ask").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const text = input.value.trim();
+  if ((!text && !attached.length) || busy) return;
+  const userMsg = { role: "user", content: text || "Was ist auf diesem Bild?", req: { kind: "chat" } };
+  if (attached.length) userMsg.images = attached;
+  attached = []; renderAttached(); clearInput();
+  history.push(userMsg);
+  render();
+  await runChat();
+});
+
+// schickt den Verlauf (der mit einer Nutzer-Nachricht endet) an die Text-KI
+async function runChat() {
+  setBusy(true);
+  const last = history[history.length - 1];
+  const out = addPending(last && last.images ? "Bild wird auf dem PC angeschaut …" : "Wird auf dem PC bearbeitet …");
+  const ctrl = new AbortController(); currentAbort = ctrl; currentJob = null;
+  let answer = "";
+  try {
+    const r = await fetch("/api/chat", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: chatMessages(history) }), signal: ctrl.signal,
+    });
+    if (r.status === 401) { out.remove(); showLogin(); return; }
+    if (!r.ok) {
+      const d = await r.json().catch(() => ({}));
+      throw new Error(d.detail || ("Fehler " + r.status));
+    }
+    const reader = r.body.getReader();
+    const dec = new TextDecoder();
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      answer += dec.decode(value, { stream: true });
+      out.className = "msg assistant";
+      out.textContent = answer;
+      scrollDown();
+    }
+    // Fehler, die der Server mitten in der Antwort meldet (z. B. von Ollama)
+    if (answer.trimStart().startsWith("[Fehler")) throw new Error(answer.trim().replace(/^\[|\]$/g, ""));
+    history.push({ role: "assistant", content: answer || "(keine Antwort)" });
+  } catch (err) {
+    if (ctrl.signal.aborted) {
+      if (answer.trim()) history.push({ role: "assistant", content: answer, stopped: true });
+    } else {
+      history.push({ role: "assistant", content: "[" + err.message + "]", error: true });
+    }
+  } finally {
+    currentAbort = null;
+    out.remove(); render();
+    setBusy(false); scrollDown(); input.focus();
+  }
+}
+
+// ---------------------------------------------------------------- Wiederholen, Kopieren, Bearbeiten
+function userIndexFor(i) {
+  for (let j = i; j >= 0; j--) if (history[j].role === "user") return j;
+  return -1;
+}
+function resend(i) {
+  if (busy) return;
+  const u = userIndexFor(i);
+  if (u < 0) return;
+  history = history.slice(0, u + 1);   // alles nach dieser Nachricht wird ersetzt
+  render();
+  if (history[u].req && history[u].req.kind === "image") runImage(u); else runChat();
+}
+async function copyText(text, btn) {
+  text = text || "";
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch {
+    const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand("copy"); } catch {}
+    ta.remove();
+  }
+  if (btn) {
+    const old = btn.textContent;
+    btn.textContent = ok ? "✓ Kopiert" : "Kopieren ging nicht";
+    setTimeout(() => { btn.textContent = old; }, 1300);
+  }
+}
+function startEdit(i, row) {
+  if (busy) return;
+  const m = history[i];
+  const isImg = m.req && m.req.kind === "image";
+  const box = document.createElement("div"); box.className = "editbox";
+  const ta = document.createElement("textarea");
+  ta.value = isImg ? m.req.text : m.content;
+  const btns = document.createElement("div"); btns.className = "btns";
+  const cancel = document.createElement("button"); cancel.type = "button"; cancel.className = "ghost"; cancel.textContent = "Abbrechen";
+  const save = document.createElement("button"); save.type = "button"; save.textContent = isImg ? "🎨 Neu erstellen" : "Senden";
+  btns.append(cancel, save); box.append(ta, btns);
+  row.replaceChildren(box);
+  ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+  ta.style.height = Math.min(ta.scrollHeight + 4, 260) + "px";
+  cancel.onclick = () => render();
+  const apply = () => {
+    const t = ta.value.trim();
+    if (!t && !(isImg && m.req.prefix)) { ta.focus(); return; }
+    if (isImg) {
+      m.req.text = t;
+      m.req.body.prompt = m.req.prefix ? m.req.prefix + (t ? " " + t : "") : t;
+      m.content = "🎨 " + (t || m.req.label || "") + m.req.info;
+    } else {
+      m.content = t;
+    }
+    resend(i);
+  };
+  save.onclick = apply;
+  ta.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); apply(); }
+    if (e.key === "Escape") render();
+  });
+}
+
+// ---------------------------------------------------------------- Stelle markieren (Maske malen)
+const mask = { b64: null, ref: null };   // fertige Maske (PNG) + das dazu passende, verkleinerte Referenzbild
+let mmErasing = false, mmDrawing = false, mmLast = null;
+function resetMask() {
+  mask.b64 = null; mask.ref = null;
+  $("maskState").textContent = "noch nichts markiert";
+  $("maskBtn").textContent = "🖌️ Stelle markieren …";
+}
+async function openMaskEditor() {
+  if (!attached.length) return;
+  // Referenzbild in der Groesse vorbereiten, die auch an die Bild-KI geht
+  const eng = ($("engineSel").value === "klein") ? (engines.find(e => e.id === "zimage") ? "zimage" : "checkpoint") : $("engineSel").value;
+  const ref = mask.ref || await resizeForReference(attached[0], eng);
+  const img = new Image();
+  img.onload = () => {
+    const ci = $("mmImg"), cd = $("mmDraw");
+    const keep = mask.ref === ref && cd.width === img.width && cd.height === img.height;
+    ci.width = cd.width = img.width; ci.height = cd.height = img.height;
+    ci.getContext("2d").drawImage(img, 0, 0);
+    if (!keep) cd.getContext("2d").clearRect(0, 0, cd.width, cd.height);
+    mask.pendingRef = ref;
+    $("maskModal").classList.remove("hidden");
+  };
+  img.src = "data:image/jpeg;base64," + ref;
+}
+function mmPos(e) {
+  const cd = $("mmDraw"), r = cd.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * cd.width / r.width, y: (e.clientY - r.top) * cd.height / r.height };
+}
+function mmBrush() {
+  const cd = $("mmDraw");
+  return Math.max(cd.width, cd.height) * parseInt($("mmSize").value) / 100;
+}
+function mmStroke(a, b) {
+  const ctx = $("mmDraw").getContext("2d");
+  ctx.globalCompositeOperation = mmErasing ? "destination-out" : "source-over";
+  ctx.strokeStyle = "#ff2020"; ctx.fillStyle = "#ff2020";
+  ctx.lineWidth = mmBrush(); ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+}
+$("mmDraw").addEventListener("pointerdown", (e) => {
+  e.preventDefault(); $("mmDraw").setPointerCapture(e.pointerId);
+  mmDrawing = true; mmLast = mmPos(e); mmStroke(mmLast, mmLast);
+});
+$("mmDraw").addEventListener("pointermove", (e) => {
+  if (!mmDrawing) return; e.preventDefault();
+  const p = mmPos(e); mmStroke(mmLast, p); mmLast = p;
+});
+["pointerup", "pointercancel", "pointerleave"].forEach(t => $("mmDraw").addEventListener(t, () => { mmDrawing = false; }));
+$("mmErase").onclick = () => { mmErasing = !mmErasing; $("mmErase").classList.toggle("on", mmErasing); };
+$("mmClear").onclick = () => { const cd = $("mmDraw"); cd.getContext("2d").clearRect(0, 0, cd.width, cd.height); };
+$("mmCancel").onclick = () => { $("maskModal").classList.add("hidden"); };
+$("mmDone").onclick = () => {
+  const cd = $("mmDraw"), w = cd.width, h = cd.height;
+  // Pruefen, ob ueberhaupt etwas markiert ist
+  const px = cd.getContext("2d").getImageData(0, 0, w, h).data;
+  let any = false;
+  for (let i = 3; i < px.length; i += 16) { if (px[i] > 0) { any = true; break; } }
+  if (!any) { alert("Du hast noch nichts markiert. Male mit dem Finger oder der Maus über die Stelle."); return; }
+  // Maske bauen: schwarz = bleibt, weiss = wird neu gemalt (mit weichem Rand)
+  const white = document.createElement("canvas"); white.width = w; white.height = h;
+  const wc = white.getContext("2d");
+  wc.drawImage(cd, 0, 0); wc.globalCompositeOperation = "source-in"; wc.fillStyle = "#fff"; wc.fillRect(0, 0, w, h);
+  const out = document.createElement("canvas"); out.width = w; out.height = h;
+  const oc = out.getContext("2d");
+  oc.fillStyle = "#000"; oc.fillRect(0, 0, w, h);
+  try { oc.filter = "blur(" + Math.round(Math.max(w, h) / 120) + "px)"; } catch {}
+  oc.drawImage(white, 0, 0);
+  mask.b64 = out.toDataURL("image/png").split(",")[1];
+  mask.ref = mask.pendingRef;
+  $("maskState").textContent = "✅ Stelle markiert";
+  $("maskBtn").textContent = "🖌️ Markierung ändern …";
+  $("maskModal").classList.add("hidden");
+  input.focus();
+};
+$("maskBtn").onclick = openMaskEditor;
+$("bgBtn").onclick = () => {
+  input.value = "Place the person from image 1 into the scene of image 2, using the background, location and lighting of image 2. Keep the person's appearance, pose, clothing and face exactly the same as in image 1. Photorealistic, natural lighting.";
+  input.dispatchEvent(new Event("input")); input.focus();
+};
+
+// ---------------------------------------------------------------- Automatik: passende Einstellung vorschlagen
+let autoMode = true;
+try { autoMode = localStorage.getItem("kiAuto") !== "0"; } catch {}
+const BG_PRESET = "Place the person from image 1 into the scene of image 2, using the background, location and lighting of image 2. Keep the person's appearance, pose, clothing and face exactly the same as in image 1. Photorealistic, natural lighting.";
+
+function has(id) { return engines.some(e => e.id === id); }
+
+// ---- Auf ein Bild von vorher beziehen ("stell ihn jetzt auf die Seite")
+let ignoreLast = false;   // Nutzer hat "nicht benutzen" geklickt
+const REFERS = /(^|[\s,.!?])(ihn|ihm|sie|es|ihr|jetzt|stattdessen|nochmal|noch mal|noch|auch|wieder|lieber|doch|nein|him|her|it|them|now|instead|again|also|too|no)(?=[\s,.!?]|$)/i;
+const CORRECTS = /(^|[\s,.!?])(nein|stattdessen|lieber|doch nicht|anders|no|instead|rather)(?=[\s,.!?]|$)/i;
+function pickLastImage(text) {
+  // Korrektur ("nein, stattdessen ...") -> das Bild, von dem das letzte Ergebnis ausging (Original)
+  // sonst -> das zuletzt erstellte bzw. geschickte Bild
+  let lastGen = -1;
+  for (let i = history.length - 1; i >= 0; i--) { if (history[i].generated) { lastGen = i; break; } }
+  if (CORRECTS.test(text) && lastGen > 0) {
+    for (let i = lastGen - 1; i >= 0; i--) {
+      const m = history[i];
+      if (m.images && m.images.length) return { src: "data:image/jpeg;base64," + m.images[0], original: true };
+      if (m.generated) return { src: "data:image/png;base64," + m.generated, original: true };
+    }
+  }
+  for (let i = history.length - 1; i >= 0; i--) {
+    const m = history[i];
+    if (m.generated) return { src: "data:image/png;base64," + m.generated, original: false };
+    if (m.images && m.images.length) return { src: "data:image/jpeg;base64," + m.images[0], original: false };
+  }
+  return null;
+}
+function wantsLast(text) {
+  return autoMode && !ignoreLast && attached.length === 0 && !!text && REFERS.test(text) && !!pickLastImage(text);
+}
+function srcToJpegB64(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas"); c.width = img.width; c.height = img.height;
+      const ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0);
+      resolve(c.toDataURL("image/jpeg", 0.92).split(",")[1]);
+    };
+    img.onerror = () => reject(new Error("Vorheriges Bild konnte nicht geladen werden"));
+    img.src = src;
+  });
+}
+function looksGerman(t) {
+  return /[äöüß]/i.test(t) || /\b(und|der|die|das|mit|ein|eine|einen|mach|gib|füge|ihm|ihr|bitte|auf|im|am)\b/i.test(t);
+}
+function suggest(text, n) {
+  const t = text.toLowerCase();
+  const bestNew = has("zimage") ? "zimage" : (has("klein") ? "klein" : "checkpoint");
+  const name = id => (engines.find(e => e.id === id) || {}).name || id;
+  const styleWords = /(stil|style|comic|anime|cartoon|gemälde|gemalt|painting|zeichnung|drawing|aquarell|watercolor|pixel ?art|3d|skizze|sketch|ölbild|oil)/;
+  const similarWords = /(ähnlich|variation|variante|so wie|similar|version davon)/;
+  const bgWords = /(hintergrund|background|szene|scene|strand|beach|ort|location|umgebung|bild 2|image 2|zweite)/;
+  if (n === 0) return {
+    mode: "whole", engine: bestNew,
+    label: "Neues Bild mit " + name(bestNew),
+    reason: "Kein Bild angehängt – es wird ein neues Bild aus deinem Text gemalt." };
+  if (n >= 2 && has("klein")) {
+    const bg = bgWords.test(t) || !text.trim();
+    return {
+      mode: "edit", engine: "klein", useBgPreset: bg,
+      label: bg ? "Person aus Bild 1 in den Hintergrund von Bild 2 setzen" : "FLUX.2 Klein mit beiden Bildern",
+      reason: bg ? "Du hast zwei Bilder angehängt und willst den Hintergrund tauschen – dafür ist FLUX.2 Klein gemacht."
+                 : "FLUX.2 Klein bekommt beide Bilder: Bild 1 wird bearbeitet, Bild 2 dient als Vorlage." };
+  }
+  if (styleWords.test(t) || similarWords.test(t)) return {
+    mode: "whole", engine: bestNew === "klein" && has("zimage") ? "zimage" : bestNew, strength: 0.6,
+    label: "Ganzes Bild neu malen (60 %)",
+    reason: "Du willst Stil oder Look des ganzen Bildes ändern – das Motiv bleibt grob erhalten." };
+  if (has("klein")) return {
+    mode: "edit", engine: "klein",
+    label: "FLUX.2 Klein bearbeitet dein Bild",
+    reason: (n >= 2 ? "Nur Bild 1 wird benutzt. " : "") + "Klein ändert genau das, was du schreibst, der Rest bleibt gleich." };
+  return {
+    mode: "whole", engine: bestNew, strength: 0.5,
+    label: "Ganzes Bild verändern (50 %)",
+    reason: "Tipp: Für eine bestimmte Stelle schalte auf ⚙️ Selbst einstellen → „Stelle markieren“." };
+}
+function updateSuggestion() {
+  const box = $("suggestBox");
+  document.querySelectorAll(".manual-only").forEach(el => el.classList.toggle("auto-hide", autoMode));
+  $("modeToggle").textContent = autoMode ? "⚙️ Selbst einstellen" : "🪄 Automatisch";
+  const text = input.value.trim();
+  if (!autoMode) {
+    box.classList.remove("hidden");
+    $("suggestText").innerHTML = "<b>Eigene Einstellungen</b> – du wählst Bild-KI und Modus selbst.";
+    return;
+  }
+  if (!text && !attached.length) {
+    $("suggestText").innerHTML = "🪄 <b>Automatik an</b> – schreib, was du willst (und hänge bei Bedarf 1–2 Bilder an), dann schlage ich die passende Einstellung vor.";
+    box.classList.remove("hidden"); return;
+  }
+  const useLast = wantsLast(text);
+  const sgg = suggest(text, useLast ? 1 : attached.length);
+  let html;
+  if (useLast) {
+    const li = pickLastImage(text);
+    html = '<img class="lastimg" src="' + li.src + '" alt="">' +
+      "💡 Bei 🎨: <b>" + (li.original ? "Original-Bild von vorher" : "Letztes Bild") + " weiterbearbeiten</b> – " +
+      escapeHtml(sgg.label) + '. <button type="button" class="nolast" data-act="nolast">✖ nicht dieses Bild, neu erstellen</button>';
+  } else {
+    html = "💡 Bei 🎨: <b>" + escapeHtml(sgg.label) + "</b> – " + escapeHtml(sgg.reason);
+  }
+  if (text && looksGerman(text) && !sgg.useBgPreset) html += " <i>Tipp: Auf Englisch versteht die Bild-KI dich besser.</i>";
+  $("suggestText").innerHTML = html;
+  box.classList.remove("hidden");
+}
+function escapeHtml(t) { return t.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+$("suggestBox").addEventListener("click", (e) => {
+  if (e.target.closest("[data-act=nolast]")) { ignoreLast = true; updateSuggestion(); input.focus(); }
+});
+$("modeToggle").onclick = () => {
+  autoMode = !autoMode;
+  try { localStorage.setItem("kiAuto", autoMode ? "1" : "0"); } catch {}
+  updateSuggestion();
+};
+input.addEventListener("input", () => { if (!input.value.trim()) ignoreLast = false; updateSuggestion(); });
+
+// ---------------------------------------------------------------- Only Picture (Enter = Bild erstellen)
+let onlyPicture = false;
+try { onlyPicture = localStorage.getItem("kiOnlyPic") === "1"; } catch {}
+const HINT_NORMAL = $("hintText").textContent;
+function applyOnlyPicture() {
+  $("onlyPic").checked = onlyPicture;
+  document.body.classList.toggle("onlypic", onlyPicture);
+  input.placeholder = onlyPicture ? "Bild beschreiben … (Enter = 🎨 Bild erstellen)" : "Nachricht oder Bildbeschreibung …";
+  $("hintText").textContent = onlyPicture
+    ? "🎨 Only Picture an: Enter = Bild erstellen · „Senden“ = normale Nachricht · Shift+Enter = neue Zeile"
+    : HINT_NORMAL;
+}
+$("onlyPic").addEventListener("change", () => {
+  onlyPicture = $("onlyPic").checked;
+  try { localStorage.setItem("kiOnlyPic", onlyPicture ? "1" : "0"); } catch {}
+  applyOnlyPicture();
+  input.focus();
+});
+applyOnlyPicture();
+
+// ---------------------------------------------------------------- Bild erstellen
+let variantCount = 1;
+try { variantCount = Math.min(4, Math.max(1, parseInt(localStorage.getItem("kiCount") || "1"))); } catch {}
+function renderVarSel() {
+  document.querySelectorAll("#varSel button").forEach(b => b.classList.toggle("on", parseInt(b.dataset.n) === variantCount));
+}
+document.querySelectorAll("#varSel button").forEach(b => b.onclick = () => {
+  variantCount = parseInt(b.dataset.n);
+  try { localStorage.setItem("kiCount", String(variantCount)); } catch {}
+  renderVarSel();
+});
+renderVarSel();
+
+$("imgBtn").addEventListener("click", async () => {
+  let raw = input.value.trim();
+  if (busy) return;
+  let prefix = "";
+  if (autoMode) {
+    if (wantsLast(raw)) {
+      try { attached = [await srcToJpegB64(pickLastImage(raw).src)]; renderAttached(); }
+      catch (e) { alert(e.message); return; }
+    }
+    const sgg = suggest(raw, attached.length);
+    if (sgg.useBgPreset) prefix = BG_PRESET;
+    const r = document.querySelector('input[name=refMode][value=' + sgg.mode + ']');
+    if (r) r.checked = true;
+    if ([...$("engineSel").options].some(o => o.value === sgg.engine)) $("engineSel").value = sgg.engine;
+    updateModeUI();
+    if (sgg.strength) { $("strength").value = sgg.strength; updateStrengthLabel(); }
+  }
+  const prompt = prefix ? prefix + (raw ? " " + raw : "") : raw;
+  if (!prompt) { input.placeholder = "Beschreibe zuerst, was auf dem Bild sein soll …"; input.focus(); return; }
+
+  const reference = attached.length ? attached[0] : null;
+  const mode = reference ? refMode() : "whole";
+  const reference2 = (mode === "edit" && attached.length >= 2) ? attached[1] : null;
+  if (mode === "mask" && !mask.b64) { openMaskEditor(); return; }   // erst markieren
+  const strength = parseFloat($("strength").value);
+
+  // Anfrage komplett vorbereiten (wird fuer "Erneut senden" / "Bearbeiten" gespeichert)
+  const body = { prompt, rewrite: autoMode ? false : $("rewrite").checked, count: variantCount };
+  if ($("engineSel").value) body.engine = $("engineSel").value;
+  if (reference) {
+    body.mode = mode;
+    body.strength = strength;
+    if (mode === "mask") { body.reference = mask.ref; body.mask = mask.b64; }
+    else body.reference = await resizeForReference(reference, mode === "edit" ? "klein" : undefined);
+    if (reference2) body.reference2 = await resizeForReference(reference2, "klein");
+  }
+  const info = (!reference ? "" :
+    mode === "edit" ? (reference2 ? "  (FLUX.2 Klein, mit 2 Bildern)" : "  (FLUX.2 Klein bearbeitet)") :
+    mode === "mask" ? "  (markierte Stelle, " + Math.round(strength * 100) + " %)" :
+    "  (Veränderung " + Math.round(strength * 100) + " %)") + (variantCount > 1 ? "  · " + variantCount + " Varianten" : "");
+  const label = prefix && !raw ? "Hintergrund aus Bild 2 übernehmen" : "";
+  const umsg = { role: "user", content: "🎨 " + (raw || label) + info,
+                 req: { kind: "image", text: raw, prefix, label, info, body } };
+  if (reference) umsg.images = reference2 ? [reference, reference2] : [reference];
+  attached = []; renderAttached(); clearInput();
+  history.push(umsg);
+  render();
+  await runImage(history.length - 1);
+});
+
+// fuehrt die gespeicherte Bild-Anfrage der Nutzer-Nachricht history[idx] aus.
+// Mehrere Varianten werden nacheinander erstellt; jedes Bild erscheint sofort, wenn es fertig ist.
+async function runImage(idx) {
+  const req = history[idx].req;
+  const n = req.body.count || 1;
+  setBusy(true);
+  const ctrl = new AbortController(); currentAbort = ctrl;
+  let result = null;   // Antwort-Nachricht, die sich nach und nach fuellt
+  let out = null;
+  let done = false;
+  const pendingText = (k) => (req.body.reference ? "Bild wird auf dem PC verändert …" : "Bild wird auf dem PC erstellt …") +
+    (n > 1 ? "  (" + (k + 1) + " von " + n + ")" : "");
+  // Schaetz-Schluessel: welche Bild-KI malt (Bearbeiten = Klein, sonst die gewaehlte)
+  const durKey = req.body.mode === "edit" ? "klein" : (req.body.engine || "zimage");
+  let prog = null;
+  try {
+    for (let k = 0; k < n; k++) {
+      if (out) out.remove();
+      out = addPending(pendingText(k));
+      prog = startProgress(out, durKey);
+      currentJob = newJobId();
+      const body = Object.assign({}, req.body, {
+        count: 1, context: contextFor(idx), job: currentJob, free_after: k === n - 1,
+        incognito,   // Inkognito: Server blendet den Prompt in seinem Fenster aus
+      });
+      // ab Variante 2 denselben (evtl. von Gemma geschriebenen) Prompt benutzen, statt neu schreiben zu lassen
+      if (result && result.usedPrompt) { body.prompt = result.usedPrompt; body.rewrite = false; }
+      const r = await fetch("/api/image", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body), signal: ctrl.signal,
+      });
+      if (r.status === 401) { showLogin(); return; }
+      const d = await r.json().catch(() => ({}));
+      if (r.status === 409) throw new DOMException("Abgebrochen", "AbortError");
+      if (!r.ok) throw new Error(d.detail || ("Fehler " + r.status));
+      const img = (d.images && d.images[0]) || d.image;
+      prog.finish(); prog = null;
+      await sleep(250);   // 100 % kurz zeigen
+      if (!result) {
+        result = { role: "assistant", content: req.text || req.label || req.body.prompt,
+                   generated: img, variants: [img], usedPrompt: d.prompt };
+        history.push(result);
+      } else {
+        result.variants.push(img);
+      }
+      out.remove(); out = null;
+      render(); setBusy(true); scrollDown();
+    }
+    done = true;
+  } catch (err) {
+    if (!(ctrl.signal.aborted || err.name === "AbortError")) {
+      history.push({ role: "assistant", content: "[" + err.message + "]", error: true });
+    }
+  } finally {
+    // nicht bis zur letzten Variante gekommen -> Grafikspeicher trotzdem freigeben
+    if (!done && n > 1) fetch("/api/free", { method: "POST" }).catch(() => {});
+    if (prog) prog.stop();
+    currentAbort = null; currentJob = null;
+    if (out) out.remove();
+    render();
+    setBusy(false); scrollDown(); input.focus();
+  }
+}
+
+// Einstellung "Gemma umschreiben" im Browser merken (Standard: aus)
+try { $("rewrite").checked = localStorage.getItem("kiRewrite") === "1"; } catch {}
+$("rewrite").addEventListener("change", () => {
+  try { localStorage.setItem("kiRewrite", $("rewrite").checked ? "1" : "0"); } catch {}
+});
+
+checkLogin();
+</script>
+</body>
+</html>
